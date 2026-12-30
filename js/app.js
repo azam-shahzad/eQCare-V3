@@ -72,9 +72,9 @@ function sizePop() {
 function nav(m) {
   const n = $('header nav'), from = $('button.on', n)?.textContent.trim(); n.innerHTML = '';
   for (const [g, items] of Object.entries(NAV)) {
-    const on = items.some(i => i[0] === m), b = document.createElement('button');
-    b.innerHTML = (on ? '<img src="assets/navdot.svg" width="6" height="6" alt="">' : '') + g + '<img src="assets/chev.svg" width="12" height="12" alt="">';
-    b.className = on ? 'on' : ''; b.setAttribute('aria-haspopup', 'true'); b.setAttribute('aria-expanded', 'false');
+    const on = items.some(i => i[0] === m), b = document.createElement('button'), one = items.length === 1;   /* a single page needs no menu */
+    b.innerHTML = (on ? '<img src="assets/navdot.svg" width="6" height="6" alt="">' : '') + (one ? items[0][1] : g + '<img src="assets/chev.svg" width="12" height="12" alt="">');
+    b.className = on ? 'on' : ''; if (one) { b.onclick = () => go(home(items[0][0])); n.append(b); continue } b.setAttribute('aria-haspopup', 'true'); b.setAttribute('aria-expanded', 'false');
     b.onclick = e => { e.stopPropagation(); const open = b.getAttribute('aria-expanded') === 'true'; closeMenu(); if (!open) menu(b, items, m) };
     n.append(b);
   }
@@ -87,7 +87,7 @@ function menu(b, items, m) {
 }
 /* some browsers report zoomed rects, some do not */
 const ratio = () => $('header').getBoundingClientRect().width / $('header').offsetWidth || 1;
-function closeMenu() { PICK.close(); $$('.menu:not(.out)').forEach(MOTION.menuOut); $$('header nav button').forEach(b => b.setAttribute('aria-expanded', 'false')) }
+function closeMenu() { PICK.close(); $$('.menu:not(.out)').forEach(MOTION.menuOut); $$('header nav button[aria-haspopup]').forEach(b => b.setAttribute('aria-expanded', 'false')) }
 let signed = false;
 
 /* ---------- clicks ---------- */
