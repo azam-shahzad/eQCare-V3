@@ -45,7 +45,7 @@ function showPop() {
 /* ---------- same scaling as eQ Business: fits the window's height, stretches to its width ---------- */
 function size() {
   zoom = Math.max(.6, Math.min(document.documentElement.clientWidth / 1440, innerHeight / 900));
-  const h = innerHeight / zoom, fixed = $('.scr', view) || $('main', view), css = document.documentElement.style;
+  const h = innerHeight / zoom, fixed = $('.scr,main,.imp>.body', view), css = document.documentElement.style;
   stage.style.zoom = zoom;
   if (page) stage.style.height = (fixed ? h : Math.max(SCREENS[page].h, h)) + 'px';
   css.setProperty('--h', h + 'px'); css.setProperty('--w', Math.max(1440, document.documentElement.clientWidth / zoom) + 'px'); sizePop();
@@ -53,6 +53,7 @@ function size() {
 /* the boxes under an Orbit View heading scroll on their own; charts stretch with their box */
 function fluid(root) {
   const main = $('main', root); if (main) main.before(...$$('.title,.ctl', main));
+  const body = $('.imp>.body', root), m = $('.imp>.mnu', root); if (body && m) { m.style.left = m.offsetLeft + 'px'; m.style.top = m.offsetTop - body.offsetTop + 'px'; body.append(m) }   /* an open menu moves with its button */
   const p = $('.panel,.pan', root);
   if (p) { const s = document.createElement('div'), all = [...p.children], from = all.findIndex(e => e.matches('.sec')) + 1; s.className = 'scr'; s.append(...all.slice(from)); p.append(s) }
   for (const c of $$('.ch,.pl0', root)) {
@@ -305,6 +306,9 @@ function finder() {
   d.onclick = e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); d.remove(); go(a.dataset.id) } else if (e.target === d) d.remove() };
   d.onkeydown = e => { if (e.key === 'Enter' && e.target === inp) $('a', d)?.click() };
 }
+
+/* the wheel works over the header and title too */
+addEventListener('wheel', e => { const b = $('main,.imp>.body', view); if (b && !pops.length && !e.ctrlKey && !e.target.closest('main,.body,.dd,.pfw,.menu,#ov,#find')) b.scrollTop += e.deltaY }, { passive: true });
 
 /* ---------- keyboard, toast, start ---------- */
 addEventListener('keydown', e => {
