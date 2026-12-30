@@ -87,3 +87,18 @@ html{scrollbar-width:thin;scrollbar-color:#3a454b transparent}
 .scr{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;overflow-y:auto;scrollbar-width:none;margin-bottom:24px;border-radius:16px}
 .scr>*{flex:none}
 .scr::-webkit-scrollbar,main::-webkit-scrollbar{display:none}
+
+/* Console, wash complete: the time against the expected time on the left, what was logged on the right */
+#done .fin{position:absolute;left:calc(50% - 490px);top:236px;width:980px;padding:0;display:grid;grid-template-columns:420px 1fr;overflow:hidden}
+.fin .fin-a{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 32px;text-align:center;border-right:1px solid #ffffff17;background:radial-gradient(circle 260px at 50% 38%,#8fe6c321,#8fe6c300)}
+.ring{position:relative;width:200px;height:200px}.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ring .arc{stroke-dasharray:var(--a) 100;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dasharray .4s}
+.ring .tick{inset:58px;width:84px;height:84px}.tick path{stroke-dasharray:1}
+.fin h2{margin-top:26px;font:700 30px/38px Manrope}
+.tk9{margin-top:8px;display:flex;align-items:baseline;gap:10px;color:#a9b3b8;font-size:15px}.tk9 b{font:700 17px/24px Manrope;color:#8fe6c3}
+.fin .fin-b{display:flex;flex-direction:column;padding:36px 40px}
+.pl9{margin-top:6px;font:700 44px/52px Manrope;letter-spacing:-.5px}.co9{margin-top:4px;color:#a9b3b8;font-size:15px}
+.rw9{margin:24px 0 28px;border-top:1px solid #ffffff17}
+.rw9 p{display:flex;align-items:center;justify-content:space-between;height:54px;border-bottom:1px solid #ffffff17;color:#a9b3b8;font-size:15px}.rw9 b{font:600 16px/22px Inter;color:#f1f5f7}
+.rw9 .tot{height:76px;border-bottom:0}.rw9 .tot b{font:700 34px/42px Manrope}
+.fin .mb{width:100%;margin-top:auto}.fin .mb svg{transition:transform .2s}.fin .mb:hover svg{transform:translateX(4px)}

@@ -32,6 +32,7 @@ function showPage(id) {
   if (/dashboard|reports/.test(s.module) && !/empty/.test(id)) { DATA.hold(view); DATA.apply(view, s.module) }
   MOTION.page(view, prev, s);
   if (id === 'console-wash') wash();
+  if (id === 'console-done' && sec) done();
 }
 function showPop() {
   const ov = $('#ov'), id = pops.at(-1); document.body.style.overflowY = id ? 'hidden' : '';
@@ -280,6 +281,11 @@ function key(e) {
 }
 let sec, run0;
 function wash() { sec = 18 * 60 + 45; run0 = true; timer = setInterval(() => { if (!run0) return; sec++; $('.tim', view).textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0'); $('.pbar', view).style.setProperty('--p', Math.min(100, sec / 12) + '%') }, 1000) }
+/* the finished screen shows the time the timer really stopped at */
+function done() {
+  const m = Math.max(1, Math.ceil(sec / 60)), d = m - 20; $('.tk9 b', view).textContent = m + ' min'; $('.ring', view).setAttribute('aria-label', `Took ${m} min of 20 expected`);
+  $('.tk9 span', view).textContent = d ? Math.abs(d) + ' min ' + (d < 0 ? 'under' : 'over') + ' the expected 20' : 'Right on the expected 20'; $('.arc', view).style.setProperty('--a', Math.min(100, m * 5));
+}
 function pause(b) { run0 = !run0; b.textContent = run0 ? 'Pause' : 'Resume'; $('.pbar', view).classList.toggle('still', !run0); const s = $('.run .st', view); s.lastChild.textContent = run0 ? 'Wash running' : 'Paused' }
 function extra(e) {
   const q = e.parentNode, b = $('b', q), n = Math.max(0, parseInt(b.textContent) + (e === q.firstElementChild ? -5 : 5)); b.textContent = n + ' min';
