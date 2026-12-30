@@ -1,0 +1,1667 @@
+[
+ {
+  "id": "dashboard",
+  "module": "dashboard",
+  "title": "Dashboard",
+  "kind": "page",
+  "view": "classic",
+  "css": "dashboard",
+  "h": 3105
+ },
+ {
+  "id": "dashboard-orbit-bays",
+  "module": "dashboard",
+  "title": "Bay activity",
+  "kind": "page",
+  "view": "orbit",
+  "css": "orbit-dashboard",
+  "h": 900
+ },
+ {
+  "id": "dashboard-orbit-business",
+  "module": "dashboard",
+  "title": "Business performance",
+  "kind": "page",
+  "view": "orbit",
+  "css": "orbit-dashboard",
+  "h": 1128
+ },
+ {
+  "id": "dashboard-orbit-queue",
+  "module": "dashboard",
+  "title": "Wash queue",
+  "kind": "page",
+  "view": "orbit",
+  "css": "orbit-dashboard",
+  "h": 900
+ },
+ {
+  "id": "dashboard-orbit-upcoming",
+  "module": "dashboard",
+  "title": "Upcoming bookings",
+  "kind": "page",
+  "view": "orbit",
+  "css": "orbit-dashboard",
+  "h": 900
+ },
+ {
+  "id": "dashboard-orbit-invoices",
+  "module": "dashboard",
+  "title": "Recent invoices",
+  "kind": "page",
+  "view": "orbit",
+  "css": "orbit-dashboard",
+  "h": 900
+ },
+ {
+  "id": "console-pin",
+  "module": "console",
+  "title": "Sign in with PIN",
+  "kind": "page",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "console-pin-email",
+  "module": "console",
+  "title": "PIN setup, work email",
+  "kind": "page",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "console-pin-pick",
+  "module": "console",
+  "title": "PIN setup, pick a PIN",
+  "kind": "page",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "console-pin-confirm",
+  "module": "console",
+  "title": "PIN setup, confirm the PIN",
+  "kind": "page",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "console-queue",
+  "module": "console",
+  "title": "Pick wash",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1940
+ },
+ {
+  "id": "console-orbit-first",
+  "module": "console",
+  "title": "First in the queue",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "console-orbit-queue",
+  "module": "console",
+  "title": "Today’s queue",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "console-orbit-upcoming",
+  "module": "console",
+  "title": "Upcoming bookings",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "console-start",
+  "module": "console",
+  "title": "Start this wash",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "console-start-early",
+  "module": "console",
+  "title": "Start wash early",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "console-resume",
+  "module": "console",
+  "title": "Resume wash",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "console-review",
+  "module": "console",
+  "title": "Review missed wash",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "dropin-company",
+  "module": "console",
+  "title": "New drop-in, Company",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "dropin-service",
+  "module": "console",
+  "title": "New drop-in, Service and vehicle",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "dropin-addons",
+  "module": "console",
+  "title": "New drop-in, Add-ons",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "dropin-operator",
+  "module": "console",
+  "title": "New drop-in, Operator",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "console-wash",
+  "module": "console",
+  "title": "Wash in progress",
+  "kind": "page",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "console-cancel",
+  "module": "console",
+  "title": "Cancel wash",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "console-done",
+  "module": "console",
+  "title": "Wash complete",
+  "kind": "page",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "jobs",
+  "module": "jobs",
+  "title": "My jobs",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1406
+ },
+ {
+  "id": "jobs-orbit-running",
+  "module": "jobs",
+  "title": "Running now",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "jobs-orbit-today",
+  "module": "jobs",
+  "title": "Next today",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "jobs-orbit-week",
+  "module": "jobs",
+  "title": "Next 7 days",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "job-details",
+  "module": "jobs",
+  "title": "Job details",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "job-back",
+  "module": "jobs",
+  "title": "Back to work",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "jobs-empty",
+  "module": "jobs",
+  "title": "No jobs planned",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "jobs-locked",
+  "module": "jobs",
+  "title": "Console locked",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "bookings",
+  "module": "bookings",
+  "title": "All bookings",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1444
+ },
+ {
+  "id": "bookings-orbit-status",
+  "module": "bookings",
+  "title": "Booking status",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "bookings-orbit-today",
+  "module": "bookings",
+  "title": "Today",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "bookings-orbit-all",
+  "module": "bookings",
+  "title": "All bookings",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "booking-new",
+  "module": "bookings",
+  "title": "New booking",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "booking-details",
+  "module": "bookings",
+  "title": "Booking details",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "booking-complete",
+  "module": "bookings",
+  "title": "Confirm completed",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "booking-cancel",
+  "module": "bookings",
+  "title": "Confirm cancel",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "booking-noshow",
+  "module": "bookings",
+  "title": "Confirm no-show",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "bookings-vehicle",
+  "module": "bookings",
+  "title": "Vehicle history",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1064
+ },
+ {
+  "id": "bookings-empty",
+  "module": "bookings",
+  "title": "No matching bookings",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "customers",
+  "module": "customers",
+  "title": "Companies",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1174
+ },
+ {
+  "id": "customers-orbit-overview",
+  "module": "customers",
+  "title": "Customer overview",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "customers-orbit-companies",
+  "module": "customers",
+  "title": "Companies",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "customers-orbit-direct",
+  "module": "customers",
+  "title": "Direct pay",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "company-new",
+  "module": "customers",
+  "title": "Add company",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "companies-import",
+  "module": "customers",
+  "title": "Import companies",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "customers-selected",
+  "module": "customers",
+  "title": "Companies selected",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1174
+ },
+ {
+  "id": "billing-cycle",
+  "module": "customers",
+  "title": "Change billing cycle",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "company-overview",
+  "module": "customers",
+  "title": "Company · Overview",
+  "kind": "page",
+  "view": "any",
+  "css": "app",
+  "h": 934
+ },
+ {
+  "id": "company-vehicles",
+  "module": "customers",
+  "title": "Company · Vehicles",
+  "kind": "page",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "vehicle-new",
+  "module": "customers",
+  "title": "Add vehicle",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "vehicle-edit",
+  "module": "customers",
+  "title": "Edit vehicle",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "vehicle-delete",
+  "module": "customers",
+  "title": "Confirm delete vehicle",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "company-bookings",
+  "module": "customers",
+  "title": "Company · Bookings",
+  "kind": "page",
+  "view": "any",
+  "css": "app",
+  "h": 1216
+ },
+ {
+  "id": "company-invoices",
+  "module": "customers",
+  "title": "Company · Invoices",
+  "kind": "page",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "company-pricing",
+  "module": "customers",
+  "title": "Company · Pricing",
+  "kind": "page",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "override-service",
+  "module": "customers",
+  "title": "Add service override",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "override-addon",
+  "module": "customers",
+  "title": "Add add-on override",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "override-edit",
+  "module": "customers",
+  "title": "Edit override",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "override-delete",
+  "module": "customers",
+  "title": "Confirm remove override",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "company-services",
+  "module": "customers",
+  "title": "Company · Services",
+  "kind": "page",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "service-grant",
+  "module": "customers",
+  "title": "Grant a service",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "company-users",
+  "module": "customers",
+  "title": "Company · Users",
+  "kind": "page",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "user-invite",
+  "module": "customers",
+  "title": "Invite user",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "company-notifications",
+  "module": "customers",
+  "title": "Company · Notifications",
+  "kind": "page",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "company-settings",
+  "module": "customers",
+  "title": "Company · Settings",
+  "kind": "page",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "company-edit",
+  "module": "customers",
+  "title": "Edit company",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "company-delete",
+  "module": "customers",
+  "title": "Confirm delete company",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "customers-direct",
+  "module": "customers",
+  "title": "Direct pay",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 902
+ },
+ {
+  "id": "person-new",
+  "module": "customers",
+  "title": "Add direct-pay customer",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "person-overview",
+  "module": "customers",
+  "title": "Direct pay customer · Overview",
+  "kind": "page",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "person-bookings",
+  "module": "customers",
+  "title": "Direct pay customer · Bookings",
+  "kind": "page",
+  "view": "any",
+  "css": "app",
+  "h": 1216
+ },
+ {
+  "id": "person-settings",
+  "module": "customers",
+  "title": "Direct pay customer · Settings",
+  "kind": "page",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "person-edit",
+  "module": "customers",
+  "title": "Edit direct-pay customer",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "person-delete",
+  "module": "customers",
+  "title": "Confirm delete customer",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "services",
+  "module": "services",
+  "title": "Services",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1278
+ },
+ {
+  "id": "services-addons",
+  "module": "services",
+  "title": "Add-ons",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "services-recipes",
+  "module": "services",
+  "title": "Recipes",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "services-orbit-services",
+  "module": "services",
+  "title": "Services",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "services-orbit-addons",
+  "module": "services",
+  "title": "Add-ons",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "services-orbit-recipes",
+  "module": "services",
+  "title": "Recipes",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "service-new",
+  "module": "services",
+  "title": "Add service",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "service-edit",
+  "module": "services",
+  "title": "Edit service",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "service-private",
+  "module": "services",
+  "title": "Edit private service",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "service-delete",
+  "module": "services",
+  "title": "Confirm delete service",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "addon-new",
+  "module": "services",
+  "title": "Add add-on",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "addon-edit",
+  "module": "services",
+  "title": "Edit add-on",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "addon-delete",
+  "module": "services",
+  "title": "Confirm delete add-on",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "recipe-new",
+  "module": "services",
+  "title": "Add recipe",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "recipe-edit",
+  "module": "services",
+  "title": "Edit recipe",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "recipe-delete",
+  "module": "services",
+  "title": "Confirm delete recipe",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "maintenance",
+  "module": "maintenance",
+  "title": "Due list",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "maintenance-empty",
+  "module": "maintenance",
+  "title": "Due list, nothing due",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "maintenance-home",
+  "module": "maintenance",
+  "title": "No home site",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "maintenance-intervals",
+  "module": "maintenance",
+  "title": "Service intervals",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "maintenance-orbit-due",
+  "module": "maintenance",
+  "title": "Due list",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "maintenance-orbit-home",
+  "module": "maintenance",
+  "title": "No home site",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "maintenance-orbit-intervals",
+  "module": "maintenance",
+  "title": "Service intervals",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "interval-new",
+  "module": "maintenance",
+  "title": "Add interval",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "invoices",
+  "module": "invoices",
+  "title": "All invoices",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1120
+ },
+ {
+  "id": "invoices-empty",
+  "module": "invoices",
+  "title": "No matching invoices",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "invoices-selected",
+  "module": "invoices",
+  "title": "Drafts selected",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1120
+ },
+ {
+  "id": "invoices-orbit-all",
+  "module": "invoices",
+  "title": "All invoices",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "invoices-orbit-send",
+  "module": "invoices",
+  "title": "To send",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "invoices-orbit-overdue",
+  "module": "invoices",
+  "title": "Overdue",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "invoices-generate",
+  "module": "invoices",
+  "title": "Generate invoices",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "invoices-generate-none",
+  "module": "invoices",
+  "title": "Generate invoices, nothing to invoice",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "invoice-draft",
+  "module": "invoices",
+  "title": "Invoice, draft",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "invoice-delete",
+  "module": "invoices",
+  "title": "Confirm delete draft",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "invoice-ready",
+  "module": "invoices",
+  "title": "Invoice, ready",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "invoice-void-confirm",
+  "module": "invoices",
+  "title": "Confirm void",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "invoice-sent",
+  "module": "invoices",
+  "title": "Invoice, sent",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "invoice-credit",
+  "module": "invoices",
+  "title": "Credit invoice",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "invoice-paid",
+  "module": "invoices",
+  "title": "Invoice, paid",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "invoice-void",
+  "module": "invoices",
+  "title": "Invoice, void",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "reports",
+  "module": "reports",
+  "title": "Revenue",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1040
+ },
+ {
+  "id": "reports-washes",
+  "module": "reports",
+  "title": "Washes",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1032
+ },
+ {
+  "id": "reports-services",
+  "module": "reports",
+  "title": "Services",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 960
+ },
+ {
+  "id": "reports-customers",
+  "module": "reports",
+  "title": "Customers",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1120
+ },
+ {
+  "id": "reports-operators",
+  "module": "reports",
+  "title": "Operators",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 964
+ },
+ {
+  "id": "reports-operators-empty",
+  "module": "reports",
+  "title": "Operators, no data today",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "reports-orbit-revenue",
+  "module": "reports",
+  "title": "Revenue",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "reports-orbit-washes",
+  "module": "reports",
+  "title": "Washes",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "reports-orbit-services",
+  "module": "reports",
+  "title": "Services",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "reports-orbit-customers",
+  "module": "reports",
+  "title": "Customers",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "reports-orbit-operators",
+  "module": "reports",
+  "title": "Operators",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "audit",
+  "module": "audit",
+  "title": "All changes",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1120
+ },
+ {
+  "id": "audit-bookings",
+  "module": "audit",
+  "title": "Bookings",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1120
+ },
+ {
+  "id": "audit-washes",
+  "module": "audit",
+  "title": "Washes",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1120
+ },
+ {
+  "id": "audit-accounts",
+  "module": "audit",
+  "title": "Accounts",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1120
+ },
+ {
+  "id": "audit-setup",
+  "module": "audit",
+  "title": "Setup",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1120
+ },
+ {
+  "id": "audit-filter",
+  "module": "audit",
+  "title": "Record filter open",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1120
+ },
+ {
+  "id": "audit-empty",
+  "module": "audit",
+  "title": "No matches",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "audit-orbit-all",
+  "module": "audit",
+  "title": "All changes",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "audit-orbit-bookings",
+  "module": "audit",
+  "title": "Bookings",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "audit-orbit-washes",
+  "module": "audit",
+  "title": "Washes",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "audit-orbit-accounts",
+  "module": "audit",
+  "title": "Accounts",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "audit-orbit-setup",
+  "module": "audit",
+  "title": "Setup",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "audit-booking-details",
+  "module": "audit",
+  "title": "Booking change details",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "audit-invoice-details",
+  "module": "audit",
+  "title": "Invoice event details",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "audit-addon-details",
+  "module": "audit",
+  "title": "Add-on change details",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "emails",
+  "module": "emails",
+  "title": "All",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1120
+ },
+ {
+  "id": "emails-sent",
+  "module": "emails",
+  "title": "Sent",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1120
+ },
+ {
+  "id": "emails-skipped",
+  "module": "emails",
+  "title": "Skipped",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "emails-failed",
+  "module": "emails",
+  "title": "Failed",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "emails-waiting",
+  "module": "emails",
+  "title": "Waiting",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "emails-filter",
+  "module": "emails",
+  "title": "Type filter open",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1120
+ },
+ {
+  "id": "emails-empty",
+  "module": "emails",
+  "title": "No matches",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "emails-orbit-all",
+  "module": "emails",
+  "title": "All emails",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "emails-orbit-sent",
+  "module": "emails",
+  "title": "Sent",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "emails-orbit-skipped",
+  "module": "emails",
+  "title": "Skipped",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "emails-orbit-failed",
+  "module": "emails",
+  "title": "Failed",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "emails-orbit-waiting",
+  "module": "emails",
+  "title": "Waiting",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "email-sent-details",
+  "module": "emails",
+  "title": "Sent email details",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "email-skipped-details",
+  "module": "emails",
+  "title": "Skipped email details",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "settings",
+  "module": "settings",
+  "title": "General",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1020
+ },
+ {
+  "id": "settings-booking",
+  "module": "settings",
+  "title": "Booking address",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "settings-sites",
+  "module": "settings",
+  "title": "Wash sites",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1000
+ },
+ {
+  "id": "settings-team",
+  "module": "settings",
+  "title": "Team",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 1210
+ },
+ {
+  "id": "settings-reviews",
+  "module": "settings",
+  "title": "Reviews",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "settings-notifications",
+  "module": "settings",
+  "title": "Notifications",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "settings-fortnox",
+  "module": "settings",
+  "title": "Fortnox",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "settings-subscription",
+  "module": "settings",
+  "title": "Subscription",
+  "kind": "page",
+  "view": "classic",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "settings-orbit-company",
+  "module": "settings",
+  "title": "Company",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "settings-orbit-sites",
+  "module": "settings",
+  "title": "Wash sites",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "settings-orbit-team",
+  "module": "settings",
+  "title": "Team",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "settings-orbit-customers",
+  "module": "settings",
+  "title": "Customers",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "settings-orbit-billing",
+  "module": "settings",
+  "title": "Billing",
+  "kind": "page",
+  "view": "orbit",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "site-new",
+  "module": "settings",
+  "title": "Add site",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "site-edit",
+  "module": "settings",
+  "title": "Edit site, General",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "site-hours",
+  "module": "settings",
+  "title": "Edit site, Opening hours",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "site-blocked",
+  "module": "settings",
+  "title": "Edit site, Blocked periods",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "blocked-delete",
+  "module": "settings",
+  "title": "Confirm remove blocked period",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "site-bays",
+  "module": "settings",
+  "title": "Edit site, Bays",
+  "kind": "drawer",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "site-delete",
+  "module": "settings",
+  "title": "Confirm delete site",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "washer-new",
+  "module": "settings",
+  "title": "Add washer",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "member-invite",
+  "module": "settings",
+  "title": "Invite team member",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "pin-set",
+  "module": "settings",
+  "title": "Set PIN",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "review-new",
+  "module": "settings",
+  "title": "Add review",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "review-edit",
+  "module": "settings",
+  "title": "Edit review",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ },
+ {
+  "id": "review-delete",
+  "module": "settings",
+  "title": "Confirm delete review",
+  "kind": "dialog",
+  "view": "any",
+  "css": "app",
+  "h": 900
+ }
+]

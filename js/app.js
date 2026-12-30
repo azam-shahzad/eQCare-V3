@@ -1,0 +1,231 @@
+/* eQ Care V3 prototype. SCREENS and HEADER come from js/screens.js (built from /screens). */
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const stage = $('#stage'), view = $('#view'), txt = e => e.textContent.replace(/\s+/g, ' ').trim();
+let status = '', query = '', page = null, pops = [], timer = null, zoom = 1, pin = '', last;
+const store = { get v() { try { return localStorage.eqView || 'classic' } catch { return 'classic' } }, set v(x) { try { localStorage.eqView = x } catch {} } };
+const orbit = () => store.v === 'orbit';
+const home = m => HOME[m][orbit() ? 1 : 0];
+
+/* ---------- routing: #to-page--popup--popup ---------- */
+const behind = id => { const k = Object.keys(BEHIND).filter(k => id.startsWith(k)).sort((a, b) => b.length - a.length)[0]; return k ? BEHIND[k] : home(SCREENS[id].module) };
+function url(p, o = []) { return '#to-' + [p, ...o].join('--') }
+function go(p, o = []) { const h = url(p, o); if (location.hash !== h) history.pushState(null, '', h); render() }
+function render() {
+  last = location.hash;
+  let ids = location.hash.replace(/^#(to-)?/, '').split('--').filter(i => SCREENS[i]);
+  if (!ids.length) ids = [home('dashboard')];
+  if (SCREENS[ids[0]].kind !== 'page') ids.unshift(behind(ids[0]));
+  closeMenu();
+  if (page !== ids[0]) showPage(ids[0]);
+  pops = ids.slice(1).filter(i => SCREENS[i].kind !== 'page');
+  showPop();
+}
+function showPage(id) {
+  const s = SCREENS[id]; page = id; pin = status = query = ''; clearInterval(timer);
+  if (s.view !== 'any') store.v = s.view;
+  for (const l of $$('link[data-css]')) l.disabled = l.dataset.css !== s.css;
+  view.innerHTML = s.html; document.title = s.title + ' · eQ Care';
+  nav(s.module); prepare(view); size(); scrollTo(0, 0);
+  if (id === 'console-wash') wash();
+}
+function showPop() {
+  const ov = $('#ov'), id = pops.at(-1); ov.hidden = !id; document.body.style.overflowY = id ? 'hidden' : '';
+  const box = $('.in', ov); if (!id) { box.innerHTML = ''; return }
+  box.innerHTML = SCREENS[id].html; prepare(box); sizePop(); ov.scrollTop = 0;
+  const d = box.firstElementChild; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', SCREENS[id].title); d.tabIndex = -1; d.style.outline = 'none'; d.focus({ preventScroll: true });
+}
+
+/* ---------- the 1440 px design is scaled to the window ---------- */
+function size() {
+  zoom = Math.max(.6, document.documentElement.clientWidth / 1440);
+  stage.style.zoom = zoom; if (page) stage.style.height = Math.max(SCREENS[page].h, innerHeight / zoom) + 'px'; sizePop();
+}
+function sizePop() {
+  const box = $('#ov .in'), d = box.firstElementChild; if (!d) return;
+  const vh = innerHeight / zoom; box.style.zoom = zoom;
+  if (d.classList.contains('drw')) { d.style.top = '16px'; d.style.height = Math.max(480, vh - 32) + 'px'; box.style.height = vh + 'px' }
+  else { const h = d.offsetHeight; d.style.setProperty('top', Math.max(24, (vh - h) / 2) + 'px', 'important'); box.style.height = Math.max(vh, h + 48) + 'px' }
+}
+
+/* ---------- header ---------- */
+function nav(m) {
+  const n = $('header nav'); n.innerHTML = '';
+  for (const [g, items] of Object.entries(NAV)) {
+    const on = items.some(i => i[0] === m), b = document.createElement('button');
+    b.innerHTML = (on ? '<img src="assets/navdot.svg" width="6" height="6" alt="">' : '') + g + '<img src="assets/chev.svg" width="12" height="12" alt="">';
+    b.className = on ? 'on' : ''; b.setAttribute('aria-haspopup', 'true'); b.setAttribute('aria-expanded', 'false');
+    b.onclick = e => { e.stopPropagation(); const open = b.getAttribute('aria-expanded') === 'true'; closeMenu(); if (!open) menu(b, items, m) };
+    n.append(b);
+  }
+}
+function menu(b, items, m) {
+  const d = document.createElement('div'); d.className = 'menu'; b.setAttribute('aria-expanded', 'true');
+  d.innerHTML = items.map(([id, t]) => `<a href="${url(id === 'console' && !signed ? 'console-pin' : home(id))}" class="${id === m ? 'cur' : ''}">${t}</a>`).join('');
+  $('header').append(d); d.style.left = (b.getBoundingClientRect().left - $('header').getBoundingClientRect().left) / ratio() + 'px'; $('a', d).focus();
+}
+/* some browsers report zoomed rects, some do not */
+const ratio = () => $('header').getBoundingClientRect().width / $('header').offsetWidth || 1;
+function closeMenu() { $$('.menu').forEach(x => x.remove()); $$('header nav button').forEach(b => b.setAttribute('aria-expanded', 'false')) }
+let signed = false;
+
+/* ---------- clicks ---------- */
+const CLICK = '.mb,.new,.cta,.btn:not(.srch),.node,.seg span,.sgt span,.sg span,.nop,.kp span,.bak,.xx,.tog,.bxk,.pick,.stq span,.chk,.pgd em,.pgn em,.a1:not(.th),.e1:not(.th),.s5>div,.imp2';
+const find = (rules, t, root) => { for (const [sel, re, to] of rules || []) { const e = t.closest(sel); if (e && root.contains(e) && (!re || re.test(txt(e)))) return [to, e] } };
+const byPrefix = id => Object.keys(FLOW).filter(k => id === k || (k.endsWith('-') && id.startsWith(k))).sort((a, b) => b.length - a.length).flatMap(k => FLOW[k]);
+function prepare(root) {
+  const popup = root !== view, id = popup ? pops.at(-1) : page;
+  for (const e of $$(CLICK, root)) mark(e);
+  const rules = popup ? byPrefix(id) : [...byPrefix(id), ...(FLOW[SCREENS[id].module] || [])];
+  for (const [sel, re] of rules) for (const e of $$(sel, root)) if (!re || re.test(txt(e))) mark(e);
+  $$('.seg.v span', root).forEach((e, i) => e.setAttribute('aria-label', i % 2 ? 'Classic View' : 'Orbit View'));
+  $$('.xx', root).forEach(e => e.setAttribute('aria-label', 'Close'));
+  $$('.tog', root).forEach(e => { e.setAttribute('role', 'switch'); e.setAttribute('aria-checked', !/\b(f|off)\b/.test(e.className)); e.style.cursor = 'pointer' });
+  $$('.pgd em,.pgn em', root).forEach((e, i) => e.setAttribute('aria-label', i % 2 ? 'Next page' : 'Previous page'));
+}
+function mark(e) { if (e.matches('.x')) { e.setAttribute('aria-disabled', 'true') } if (!e.hasAttribute('role')) { e.setAttribute('role', 'button'); e.tabIndex = 0 } }
+
+function run(target, el) {
+  for (const t of target.split(' | ')) {
+    if (t.startsWith('toast:')) toast(t.slice(6));
+    else if (t === 'csv') csv();
+    else if (t === 'check') check(el);
+    else if (t === 'copy') { const f = $('input', el.parentNode)?.value || $('.code', el.closest('.card'))?.textContent; navigator.clipboard?.writeText(f || '').then(() => toast('Copied.'), () => toast('Your browser blocked copying.')) }
+    else if (t === '-') go(page, pops.slice(0, -1));
+    else if (t === '--') go(page);
+    else if (t[0] === '+') go(page, [...pops, t.slice(1)]);
+    else if (t[0] === '=') go(page, [...pops.slice(0, -1), t.slice(1)]);
+    else if (t[0] === '@') go(home(t.slice(1)));
+    else go(t);
+  }
+}
+document.addEventListener('click', e => {
+  const t = e.target; if (!t.closest) return;
+  if (t.closest('#find')) return;
+  if (!t.closest('.menu')) closeMenu();
+  if (t.closest('header')) return header(t);
+  const ov = t.closest('#ov');
+  if (ov) { if (t === ov || t.matches('.in')) return run('-'); return hit(t, $('.in', ov), pops.at(-1), true) }
+  if (t.closest('#view')) hit(t, view, page, false);
+});
+function header(t) {
+  const h = $$('header .hr .btn'), i = h.indexOf(t.closest('.btn'));
+  if (t.closest('.logo,.nm')) go(home('dashboard'));
+  else if (t.closest('.hl .btn')) { store.v = 'orbit'; go(home(SCREENS[page].module)) }
+  else if (i === 1) finder(); else if (i === 2) go(home('settings'));
+  else if (i >= 0) toast(['Switching role', '', '', 'The notification list', 'The account menu'][i] + ' isn’t designed yet.');
+}
+function hit(t, root, id, popup) {
+  const el = s => { const e = t.closest(s); return e && root.contains(e) ? e : null }; let e;
+  if (t.matches('input,textarea') || el('.srch')) { el('.srch')?.querySelector('input').focus(); return }
+  if (el('.x')) return;
+  /* controls that keep their own state */
+  if (e = el('.seg.v span')) { const o = [...e.parentNode.children].indexOf(e) === 0; return swap(o) }
+  if (e = el('.node')) { const m = SCREENS[id].module; return go(`${m}-orbit-${ORBIT[m][$$('.node', root).indexOf(e)]}`) }
+  if (e = el('.kp span')) return key(e);
+  if (e = el('.tog')) { const on = e.getAttribute('aria-checked') !== 'true'; e.setAttribute('aria-checked', on); e.classList.remove('f', 'off'); e.classList.toggle('off0', !on); return }
+  if (e = el('.stq span')) return extra(e);
+  if (id === 'console-wash' && (e = el('.run .mb'))) return pause(e);
+  if ((e = el('.chk,.rx p,.ad p,.tg p')) && !el('.mb')) return check($('i,.bxk', e));
+  const r = find(byPrefix(id), t, root) || (!popup && find(FLOW[SCREENS[id].module], t, root));
+  if (r) return run(r[0], r[1]);
+  if (e = el('.bxk')) return check(e);
+  if (e = el('.sgt span,.sg span,.seg span,.s5>div')) return seg(e, id, popup);
+  if (!popup) {
+    if (e = el('.iv:not(.th)')) return run('+' + invoice(txt(e)));
+    if (e = el('.a1:not(.th)')) { const s = txt(e); return run(/Invoice/.test(s) ? '+audit-invoice-details' : /Add-on/.test(s) ? '+audit-addon-details' : '+audit-booking-details') }
+    if (e = el('.e1:not(.th)')) return run(/Skipped/.test(txt(e)) ? '+email-skipped-details' : '+email-sent-details');
+    if (SCREENS[id].module === 'services' && el('.mb') && (e = el('.svc,.row'))) return run(/Privat|premium|Private/i.test(txt(e)) ? '+service-private' : '+service-edit');
+    if (/-filter$/.test(id) && !el('.mnu')) return go(SCREENS[id].module);
+  }
+  const a = find(popup ? ALL_POPUPS : ALL_PAGES, t, root); if (a) run(a[0], a[1]);
+}
+const invoice = s => /Draft/.test(s) ? 'invoice-draft' : /Ready/.test(s) ? 'invoice-ready' : /Void/.test(s) ? 'invoice-void' : /Paid/.test(s) ? 'invoice-paid' : 'invoice-sent';
+function swap(o) {
+  const s = SCREENS[page]; if ((s.view === 'orbit') === o) return; store.v = o ? 'orbit' : 'classic';
+  const p = PAIRS.find(p => p[o ? 0 : 1] === page); go(p ? p[o ? 1 : 0] : home(s.module));
+}
+function check(i) {
+  if (!i) return; const on = !i.classList.contains('o'); i.classList.toggle('o', on);
+  if (i.matches('.chk i')) { i.style.background = on ? '#8fe6c3' : ''; i.style.borderColor = on ? '#8fe6c3' : '' }
+  i.innerHTML = on ? '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#0f1518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.300 2.400 2.400 4.600-5"/></svg>' : '';
+  i.style.display = 'grid'; i.style.placeItems = 'center';
+}
+function seg(e, id, popup) {
+  const name = txt(e).replace(/\s*\d+$/, ''), m = SCREENS[id].module;
+  const set = popup && id.startsWith('site-') ? TABS.site : /^company-/.test(id) ? TABS.company : /^person-/.test(id) ? TABS.person : TABS[m];
+  const names = [...e.parentNode.children].map(x => txt(x).replace(/\s*\d+$/, ''));
+  if (set && set[name] && names.every(n => set[n])) return popup ? run('=' + set[name].slice(1)) : go(set[name]);
+  if (names.includes('30 days') || names.includes('7 days')) {
+    if (m === 'reports' && name === 'Today' && /operators/.test(id)) return go('reports-operators-empty');
+    if (id === 'reports-operators-empty') return go('reports-operators');
+    if (name !== '30 days') return toast('This preview only has data for the last 30 days.'); return;
+  }
+  const c = e.parentNode.matches('.s5') ? 'sel' : e.parentNode.matches('.seg') ? 'on' : 'o';
+  for (const x of e.parentNode.children) x.classList.toggle(c, x === e);
+  if (!popup) { status = /^all/i.test(txt(e)) ? '' : txt(e).match(/^[A-Za-z-]+/)[0]; filter() }
+}
+
+/* ---------- search and status filter work on the rows that are on the page ---------- */
+view.addEventListener('input', e => { if (e.target.matches('.q')) { query = e.target.value.trim().toLowerCase(); filter() } });
+function filter() {
+  const rows = $$('.row:not(.th),.svc', view); let n = 0;
+  const scope = $$('.card', view).filter(c => $('.row.th', c)).at(-1), list = scope && !$('.svc', view) ? $$('.row:not(.th)', scope) : rows;
+  const st = { Scheduled: 'Scheduled|Waiting', Services: 'Service', Add: 'Add-on' }[status] || status;
+  for (const r of list) { const s = txt(r), ok = (!query || s.toLowerCase().includes(query)) && (!st || !/Wash|Maintenance/.test(st) && new RegExp(st, 'i').test(s) || /Wash|Maintenance/.test(st) && /mainten|oil|service/i.test(s) === (st === 'Maintenance')); r.hidden = !ok; n += ok }
+  $('.nores', view)?.remove();
+  if (!n && list.length) { const d = document.createElement('div'); d.className = 'nores'; d.textContent = 'Nothing on this page matches.'; const last = list.at(-1); last.after(d); if (last.matches('.svc')) d.style.gridColumn = '1/-1' }
+}
+function csv() {
+  const rows = $$('.row', view).map(r => [...r.children].map(c => '"' + txt(c).replace(/"/g, '""') + '"').join(','));
+  if (!rows.length) return toast('Open Services, Customers or Operators to export a table.');
+  if (self !== top) return toast('CSV download works in the full site, not in this preview.');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.join('\n')], { type: 'text/csv' })); a.download = page + '.csv'; a.click(); URL.revokeObjectURL(a.href); toast('CSV downloaded.');
+}
+
+/* ---------- console ---------- */
+function key(e) {
+  const k = txt(e); if (k === 'Clear') pin = ''; else if (/^\d$/.test(k)) pin += k; else pin = pin.slice(0, -1);
+  $$('.dts i', view).forEach((d, i) => d.classList.toggle('f', i < pin.length));
+  if (pin.length === 6) setTimeout(() => {
+    if (page === 'console-pin-pick') go('console-pin-confirm'); else if (page === 'console-pin-confirm') { go('console-pin'); toast('PIN set. Sign in with it.') } else if (page === 'console-pin') { signed = true; go(home('console')) }
+  }, 220);
+}
+let sec, run0;
+function wash() { sec = 8 * 60 + 24; run0 = true; timer = setInterval(() => { if (!run0) return; sec++; $('.tim', view).textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0'); $('.pbar i', view).style.width = Math.min(100, sec / 12) + '%' }, 1000) }
+function pause(b) { run0 = !run0; b.textContent = run0 ? 'Pause' : 'Resume'; const s = $('.run .st', view); s.lastChild.textContent = run0 ? 'Wash running' : 'Paused' }
+function extra(e) {
+  const q = e.parentNode, b = $('b', q), n = Math.max(0, parseInt(b.textContent) + (e === q.firstElementChild ? -5 : 5)); b.textContent = n + ' min';
+  $('b', q.previousElementSibling).textContent = n ? n + ' extra minutes' : 'No extra time';
+}
+
+/* ---------- screen finder ---------- */
+function finder() {
+  if ($('#find')) return; const d = document.createElement('div'); d.id = 'find';
+  d.innerHTML = '<div role="dialog" aria-label="Find a screen"><input placeholder="Find a screen" aria-label="Find a screen"><ul></ul></div>'; document.body.append(d);
+  const inp = $('input', d), names = Object.fromEntries(Object.values(NAV).flat());
+  const draw = () => {
+    const q = inp.value.toLowerCase().split(/\s+/); let last = '';
+    $('ul', d).innerHTML = Object.values(NAV).flat().flatMap(([m]) => Object.entries(SCREENS).filter(([, s]) => s.module === m)).filter(([, s]) => q.every(w => (names[s.module] + ' ' + s.title + ' ' + s.view).toLowerCase().includes(w))).map(([id, s]) => (s.module !== last ? `<h4>${names[last = s.module]}</h4>` : '') + `<li><a href="${url(id)}" data-id="${id}">${s.title}<span>${s.kind !== 'page' ? 'Popup' : s.view === 'orbit' ? 'Orbit View' : s.view === 'classic' ? 'Classic View' : 'Both views'}</span></a></li>`).join('') || '<li class="nores">No screen has that name.</li>'
+  };
+  draw(); inp.oninput = draw; inp.focus();
+  d.onclick = e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); d.remove(); go(a.dataset.id) } else if (e.target === d) d.remove() };
+  d.onkeydown = e => { if (e.key === 'Enter' && e.target === inp) $('a', d)?.click() };
+}
+
+/* ---------- keyboard, toast, start ---------- */
+addEventListener('keydown', e => {
+  const typing = e.target.matches?.('input,textarea');
+  if (e.key === 'Escape') { if ($('#find')) $('#find').remove(); else if ($('.menu')) closeMenu(); else if (pops.length) run('-'); return }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('[role=button],[role=switch]')) { e.preventDefault(); e.target.click(); return }
+  if (!typing && e.key === '/') { e.preventDefault(); finder(); return }
+  if (!typing && $('.kp', view) && !pops.length) { if (/^\d$/.test(e.key)) key($$('.kp span', view).find(s => txt(s) === e.key)); if (e.key === 'Backspace') key($$('.kp span', view).at(-1)) }
+  if (e.key === 'Tab' && pops.length) { const f = $$('#ov [tabindex="0"],#ov input,#ov textarea'), i = f.indexOf(document.activeElement); if (f.length && (e.shiftKey ? i <= 0 : i === f.length - 1)) { e.preventDefault(); (e.shiftKey ? f.at(-1) : f[0]).focus() } }
+});
+let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2800) }
+$('#head').outerHTML = HEADER;
+$$('header .hr .btn').forEach((b, i) => { b.setAttribute('role', 'button'); b.tabIndex = 0; b.setAttribute('aria-label', ['Role: Admin', 'Find a screen', 'Settings', 'Notifications', 'Account'][i]) });
+$$('header .hl .btn').forEach(b => { b.setAttribute('role', 'button'); b.tabIndex = 0 });
+addEventListener('resize', size);
+const sync = () => { if (last !== location.hash) render() }; addEventListener('popstate', sync); addEventListener('hashchange', sync); render();
+})();
