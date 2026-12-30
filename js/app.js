@@ -34,10 +34,18 @@ function showPage(id) {
   if (id === 'console-wash') wash();
   if (id === 'console-done' && sec) done();
 }
+/* Review and Start early speak about the booking whose button was pressed */
+let chosen = null;
+function about(box) {
+  if (!chosen || !/^console-(review|start-early)$/.test(pops.at(-1))) return;
+  const c = chosen.children, own = e => e.firstChild.nodeValue.trim(), [day, time] = own(c[4]).replace(/^[A-Z][a-z]{2} /, '').split(', '), [who, what] = $$('.vh p', box), bd = $('.bd', box), plus = $('.cap', c[3]);
+  bd.textContent = bd.textContent.replace(/\d{1,2} [A-Z][a-z]{2} \d{4}, \d\d:\d\d/, `${day} ${/Jan/.test(day) ? 2027 : 2026}, ${time}`);
+  $('.vh b', box).textContent = txt(c[1]); who.textContent = txt($('.nmx', c[2])); what.textContent = [own(c[3]), plus && txt(plus).replace('+ ', ''), txt($('.cap', c[4])).split(',')[0]].filter(Boolean).join(', ');
+}
 function showPop() {
   const ov = $('#ov'), id = pops.at(-1); document.body.style.overflowY = id ? 'hidden' : '';
   const box = $('.in', ov), was = ov.hidden || ov.matches('.shut') ? '' : box.firstElementChild?.className; if (!id) { if (!ov.hidden) MOTION.close(ov, () => { ov.hidden = true; box.innerHTML = '' }); return }
-  ov.hidden = false; box.innerHTML = SCREENS[id].html; POPUP.dress(box.firstElementChild); prepare(box); sizePop(); ov.scrollTop = 0;
+  ov.hidden = false; box.innerHTML = SCREENS[id].html; POPUP.dress(box.firstElementChild); about(box); prepare(box); sizePop(); ov.scrollTop = 0;
   const d = box.firstElementChild; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', SCREENS[id].title); d.tabIndex = -1; d.style.outline = 'none'; d.focus({ preventScroll: true });
   MOTION.open(ov, d, was);
 }
@@ -161,6 +169,7 @@ function hit(t, root, id, popup) {
   if (e = el('.stq span')) return extra(e);
   if (id === 'console-wash' && (e = el('.run .mb'))) return pause(e);
   if ((e = el('.chk,.rx p,.ad p,.tg p')) && !el('.mb')) { check($('i,.bxk', e)); if (id === 'booking-new') DROPS.total(root); return }
+  if (!popup) chosen = el('.row.c');
   const r = find(byPrefix(id), t, root) || (!popup && find(FLOW[SCREENS[id].module], t, root));
   if (r) return run(r[0], r[1]);
   if (e = el('.bxk')) return check(e);
