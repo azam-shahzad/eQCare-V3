@@ -26,7 +26,7 @@ function showPage(id) {
   if (s.view !== 'any') store.v = s.view;
   for (const l of $$('link[data-css]')) l.disabled = l.dataset.css !== s.css;
   view.innerHTML = s.html; document.title = s.title + ' · eQ Care';
-  nav(s.module); prepare(view); size(); scrollTo(0, 0); MOTION.page(view, prev, s);
+  nav(s.module); prepare(view); fluid(view); size(); scrollTo(0, 0); MOTION.page(view, prev, s);
   if (id === 'console-wash') wash();
 }
 function showPop() {
@@ -37,10 +37,25 @@ function showPop() {
   MOTION.open(ov, d, was);
 }
 
-/* ---------- the 1440 px design is scaled to the window ---------- */
+/* ---------- same scaling as eQ Business: fits the window's height, stretches to its width ---------- */
 function size() {
-  zoom = Math.max(.6, document.documentElement.clientWidth / 1440);
-  stage.style.zoom = zoom; if (page) stage.style.height = Math.max(SCREENS[page].h, innerHeight / zoom) + 'px'; sizePop();
+  zoom = Math.max(.6, Math.min(document.documentElement.clientWidth / 1440, innerHeight / 900));
+  const h = innerHeight / zoom, fixed = $('.scr', view) || $('main', view), css = document.documentElement.style;
+  stage.style.zoom = zoom;
+  if (page) stage.style.height = (fixed ? h : Math.max(SCREENS[page].h, h)) + 'px';
+  css.setProperty('--h', h + 'px'); css.setProperty('--w', Math.max(1440, document.documentElement.clientWidth / zoom) + 'px'); sizePop();
+}
+/* the boxes under an Orbit View heading scroll on their own; charts stretch with their box */
+function fluid(root) {
+  const main = $('main', root); if (main) main.before(...$$('.title,.ctl', main));
+  const p = $('.panel,.pan', root);
+  if (p) { const s = document.createElement('div'), all = [...p.children], from = all.findIndex(e => e.matches('.sec')) + 1; s.className = 'scr'; s.append(...all.slice(from)); p.append(s) }
+  for (const c of $$('.ch,.pl0', root)) {
+    const w0 = parseFloat(c.style.width) || (SCREENS[page].view === 'orbit' ? 782 : 727), a = parseFloat($('.gl2', c)?.style.left) || 40;
+    const at = [...c.children].filter(e => e.style.left && !e.matches('.gl2')).map(e => { const mid = /matrix/.test(getComputedStyle(e).transform) ? 0 : e.offsetWidth / 2; return [e, (parseFloat(e.style.left) + mid - a) / (w0 - a), mid] });
+    for (const [e, k, mid] of at) e.style.left = `calc(${a - mid}px + (100% - ${a}px) * ${k.toFixed(4)})`;
+    for (const e of $$('.gl2', c)) e.style.width = `calc(100% - ${a}px)`;
+  }
 }
 function sizePop() {
   const box = $('#ov .in'), d = box.firstElementChild; if (!d) return;

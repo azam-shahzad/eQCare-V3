@@ -62,3 +62,28 @@ header>.menu{display:block;position:absolute;top:54px;min-width:220px;padding:8p
 /* company invoices keeps its own columns: .sold */
 .row.gr.iv.sold{grid-template-columns:100px 1.8fr 1fr 1fr 1fr 130px 84px;height:68px;gap:0 14px}.row.gr.iv.sold.th{height:48px!important}
 #view .late-top .body{top:204px}
+
+/* ---------- size and scroll, same as eQ Business: the 1440 x 900 design is scaled so its height fits the window,
+   the width stretches (--w, --h come from size() in app.js) ---------- */
+html{scrollbar-width:thin;scrollbar-color:#3a454b transparent}
+#stage{width:var(--w)}
+#stage>header{width:calc(100% - 48px)}
+#stage .bg .p{width:100%;top:calc(var(--w)*-.4445);height:calc(var(--w)*1.7778);background-size:100% auto}
+#stage .bg .v{width:100%;background:radial-gradient(120% 1384px at 50% 462px,transparent 40%,#0f1518a6)}
+#view .imp{width:100%}
+#view .imp .body{width:calc(100% - 48px)}
+#view .panel,#view .pan{left:552px;width:calc(100% - 576px)}
+#view .pinc,#view .pnc{left:calc(50% - 240px)}
+#view .dn2{left:calc(50% - 280px)}
+#ov .in{width:var(--w)}
+#ov .dlg{left:calc(50% - 310px)}
+.ch,.pl0{width:100%!important}
+.ch .yl{right:auto!important;left:0;width:32px;text-align:right}
+/* Dashboard, Classic View: head stays, content scrolls under it */
+#view>main{position:absolute;inset:196px 0 0;padding:8px 24px 40px;overflow-y:auto;scrollbar-width:none}
+#view>main>*{flex:none}
+/* Orbit View: nothing moves except the boxes on the right */
+#view .panel,#view .pan{height:calc(var(--h) - 212px);margin:0!important}
+.scr{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;overflow-y:auto;scrollbar-width:none;margin-bottom:24px;border-radius:16px}
+.scr>*{flex:none}
+.scr::-webkit-scrollbar,main::-webkit-scrollbar{display:none}
