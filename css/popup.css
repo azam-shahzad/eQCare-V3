@@ -1,0 +1,45 @@
+/* Popups, same style as eQ Business (its .dim, .drw, .bvp, .dh, .db, .df, .gh, .mint). Loaded last; only inside #ov. */
+#ov{--ln:#4a565c;--ln2:#3a454b;--gl:linear-gradient(145deg,#ffffff1a,#ffffff0a 45%,#ffffff03);--in:inset 0 1px 0 #ffffff38,inset 0 0 24px #ffffff0f,inset 0 -1px 0 #0000002e}
+#ov::before{background:#0009;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+/* the panel on the right, and the small box in the middle */
+#ov .drw{width:560px;border-radius:16px;border:1px solid #ffffff29;border-top-color:#ffffff4d;background:linear-gradient(145deg,#ffffff14,#ffffff08 45%,#ffffff03),#141b1ff2;box-shadow:var(--in);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:width .3s ease}
+#ov .drw.w{width:640px}#ov .drw.eqx-wide{width:880px}
+#ov .dlg{display:flex;flex-direction:column;padding:0;border-radius:16px;border:1px solid var(--ln);background:linear-gradient(180deg,#283238fa,#141b1ffc);overflow:hidden}
+/* header */
+#ov .dh{display:flex;gap:14px;align-items:flex-start;padding:22px 24px 18px;border-bottom:1px solid var(--ln2)}
+#ov .hd{flex:1;min-width:0}
+#ov .dh h2{margin:0;font:700 21px/28px Manrope;color:#f1f5f7}
+#ov .dh .eye{margin:0 0 4px}
+#ov .dh .cap,#ov .dh .hd>p:not(.eye){margin:6px 0 0;padding:0;font:400 13px/18px Inter;color:#a9b3b8}
+#ov .dh .dl{margin-top:6px;font-size:13px;line-height:18px}#ov .dh .dl b{font:700 14px/18px Inter}
+#ov .ibs{display:flex;gap:8px;flex:none}
+#ov .ib{position:static;width:38px;height:38px;padding:0;display:grid;place-items:center;border-radius:9px;border:1px solid var(--ln);background:#141b1fb3;color:#a9b3b8;cursor:pointer;transition:border-color .2s,color .2s}
+#ov .ib:hover{color:#f1f5f7;border-color:#ffffff4d;filter:none}
+/* body */
+#ov .drw .db,#ov .drw.w .db,#ov .drw.w .db.a,#ov .frm .db.tg8{padding:20px 24px;gap:16px}
+#ov .dlg .db{display:flex;flex-direction:column;gap:14px;padding:20px 24px}
+#ov .dlg .bd{font-size:14px;line-height:21px;color:#a9b3b8}
+#ov .eye,#ov .lbh{font:700 11px/14px Inter;letter-spacing:.1em;text-transform:uppercase;color:#8d999f}
+#ov .gg{gap:14px;margin:0}#ov .drw .bd{margin:0}
+#ov .ff label,#ov .dlg .lb,#ov .bt2 label{font:400 13px/16px Inter;color:#f1f5f7;margin-bottom:7px}
+#ov .fi,#ov .ta{border-radius:9px;border:1px solid var(--ln);background:#0f1518b3;transition:border-color .2s,box-shadow .2s}
+#ov .ta{margin-bottom:0}
+#ov .fi:hover,#ov .ta:hover{border-color:#66737a;filter:none}
+#ov .fi:focus,#ov .ta:focus,#ov .fi:focus-visible,#ov .fi[aria-expanded=true]{outline:0!important;border-color:#6fd8ec;box-shadow:0 0 0 3px #6fd8ec24}
+#ov .hlp{color:#8d999f}
+#ov .bxx,#ov .dlg .vh,#ov .lt,#ov .rx,#ov .lst,#ov .gbx,#ov .code{border-radius:10px;border-color:var(--ln2);background:#0f151880}
+/* footer and buttons */
+#ov .df,#ov .dlg .bt{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0;padding:16px 24px;border-top:1px solid var(--ln2);background:#141b1f99}
+#ov .mb{height:39px;padding:0 14px;border-radius:7.5px;border:1px solid #ffffff29;border-top-color:#ffffff4d;background:var(--gl),#131b1e5c;box-shadow:var(--in);font:400 13.5px Inter;transition:background .2s,border-color .2s}
+#ov .mb:hover{border-color:#66737a;filter:none}
+#ov .mb.p{gap:8px;border-color:#8fe6c399;background:var(--gl),#8fe6c31f;color:#8fe6c3;font-weight:700}
+#ov .mb.p:hover{border-color:#8fe6c399;background:var(--gl),#8fe6c32e}
+#ov .mb.d{border-color:#f2745999;background:var(--gl),#f274591f;color:#ff9a82;font-weight:700}
+#ov .mb.d:hover{background:var(--gl),#f274592e}
+#ov .cn .mb{height:28px;padding:0 10px;font-size:12px}
+@media (prefers-reduced-motion:reduce){#ov .drw{transition:none}}
+/* pieces drawn for wider boxes */
+#ov .dlg .dh{align-items:center;padding:18px 24px}
+#ov .dl .st{margin-left:4px}
+#ov .ad{gap:0 20px}#ov .ad p{gap:8px;font-size:13px;white-space:nowrap}#ov .ad p span{font-size:12px}
+#ov .drw.eqx-wide .lr{grid-template-columns:minmax(0,1fr) 110px 130px 110px}
