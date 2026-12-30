@@ -26,6 +26,7 @@ The design is 1440 px wide and scales to the window. There is no phone layout ye
 | `screens/` | One HTML file per screen, and `index.json` with the title, module and view of each |
 | `js/flow.js` | What each click opens |
 | `js/app.js` | Routing, menus, popups, search, the console timer |
+| `js/motion.js`, `css/motion.css` | Animations, matched to eQ Business |
 | `js/screens.js` | All screens packed in one file. Built, so don't edit it |
 | `css/` | `modules.css` for the modules, two files for the Dashboard, `app.css` for the shell |
 | `assets/` | Icons, fonts (Inter and Manrope), the background photo |

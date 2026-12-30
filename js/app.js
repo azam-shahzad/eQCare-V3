@@ -22,18 +22,19 @@ function render() {
   showPop();
 }
 function showPage(id) {
-  const s = SCREENS[id]; page = id; pin = status = query = ''; clearInterval(timer);
+  const s = SCREENS[id], prev = SCREENS[page]; page = id; pin = status = query = ''; clearInterval(timer);
   if (s.view !== 'any') store.v = s.view;
   for (const l of $$('link[data-css]')) l.disabled = l.dataset.css !== s.css;
   view.innerHTML = s.html; document.title = s.title + ' · eQ Care';
-  nav(s.module); prepare(view); size(); scrollTo(0, 0);
+  nav(s.module); prepare(view); size(); scrollTo(0, 0); MOTION.page(view, prev, s);
   if (id === 'console-wash') wash();
 }
 function showPop() {
-  const ov = $('#ov'), id = pops.at(-1); ov.hidden = !id; document.body.style.overflowY = id ? 'hidden' : '';
-  const box = $('.in', ov); if (!id) { box.innerHTML = ''; return }
-  box.innerHTML = SCREENS[id].html; prepare(box); sizePop(); ov.scrollTop = 0;
+  const ov = $('#ov'), id = pops.at(-1); document.body.style.overflowY = id ? 'hidden' : '';
+  const box = $('.in', ov), was = ov.hidden || ov.matches('.shut') ? '' : box.firstElementChild?.className; if (!id) { if (!ov.hidden) MOTION.close(ov, () => { ov.hidden = true; box.innerHTML = '' }); return }
+  ov.hidden = false; box.innerHTML = SCREENS[id].html; prepare(box); sizePop(); ov.scrollTop = 0;
   const d = box.firstElementChild; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', SCREENS[id].title); d.tabIndex = -1; d.style.outline = 'none'; d.focus({ preventScroll: true });
+  MOTION.open(ov, d, was);
 }
 
 /* ---------- the 1440 px design is scaled to the window ---------- */
@@ -50,7 +51,7 @@ function sizePop() {
 
 /* ---------- header ---------- */
 function nav(m) {
-  const n = $('header nav'); n.innerHTML = '';
+  const n = $('header nav'), from = $('button.on', n)?.textContent.trim(); n.innerHTML = '';
   for (const [g, items] of Object.entries(NAV)) {
     const on = items.some(i => i[0] === m), b = document.createElement('button');
     b.innerHTML = (on ? '<img src="assets/navdot.svg" width="6" height="6" alt="">' : '') + g + '<img src="assets/chev.svg" width="12" height="12" alt="">';
@@ -58,15 +59,16 @@ function nav(m) {
     b.onclick = e => { e.stopPropagation(); const open = b.getAttribute('aria-expanded') === 'true'; closeMenu(); if (!open) menu(b, items, m) };
     n.append(b);
   }
+  MOTION.nav(n, from);
 }
 function menu(b, items, m) {
   const d = document.createElement('div'); d.className = 'menu'; b.setAttribute('aria-expanded', 'true');
   d.innerHTML = items.map(([id, t]) => `<a href="${url(id === 'console' && !signed ? 'console-pin' : home(id))}" class="${id === m ? 'cur' : ''}">${t}</a>`).join('');
-  $('header').append(d); d.style.left = (b.getBoundingClientRect().left - $('header').getBoundingClientRect().left) / ratio() + 'px'; $('a', d).focus();
+  $('header').append(d); MOTION.menu(d, txt(b)); d.style.left = (b.getBoundingClientRect().left - $('header').getBoundingClientRect().left) / ratio() + 'px'; $('a', d).focus();
 }
 /* some browsers report zoomed rects, some do not */
 const ratio = () => $('header').getBoundingClientRect().width / $('header').offsetWidth || 1;
-function closeMenu() { $$('.menu').forEach(x => x.remove()); $$('header nav button').forEach(b => b.setAttribute('aria-expanded', 'false')) }
+function closeMenu() { $$('.menu:not(.out)').forEach(MOTION.menuOut); $$('header nav button').forEach(b => b.setAttribute('aria-expanded', 'false')) }
 let signed = false;
 
 /* ---------- clicks ---------- */
@@ -173,6 +175,7 @@ function filter() {
   const scope = $$('.card', view).filter(c => $('.row.th', c)).at(-1), list = scope && !$('.svc', view) ? $$('.row:not(.th)', scope) : rows;
   const st = { Scheduled: 'Scheduled|Waiting', Services: 'Service', Add: 'Add-on' }[status] || status;
   for (const r of list) { const s = txt(r), ok = (!query || s.toLowerCase().includes(query)) && (!st || !/Wash|Maintenance/.test(st) && new RegExp(st, 'i').test(s) || /Wash|Maintenance/.test(st) && /mainten|oil|service/i.test(s) === (st === 'Maintenance')); r.hidden = !ok; n += ok }
+  MOTION.list(list.filter(r => !r.hidden));
   $('.nores', view)?.remove();
   if (!n && list.length) { const d = document.createElement('div'); d.className = 'nores'; d.textContent = 'Nothing on this page matches.'; const last = list.at(-1); last.after(d); if (last.matches('.svc')) d.style.gridColumn = '1/-1' }
 }
@@ -216,7 +219,7 @@ function finder() {
 /* ---------- keyboard, toast, start ---------- */
 addEventListener('keydown', e => {
   const typing = e.target.matches?.('input,textarea');
-  if (e.key === 'Escape') { if ($('#find')) $('#find').remove(); else if ($('.menu')) closeMenu(); else if (pops.length) run('-'); return }
+  if (e.key === 'Escape') { if ($('#find')) $('#find').remove(); else if ($('.menu:not(.out)')) closeMenu(); else if (pops.length) run('-'); return }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('[role=button],[role=switch]')) { e.preventDefault(); e.target.click(); return }
   if (!typing && e.key === '/') { e.preventDefault(); finder(); return }
   if (!typing && $('.kp', view) && !pops.length) { if (/^\d$/.test(e.key)) key($$('.kp span', view).find(s => txt(s) === e.key)); if (e.key === 'Backspace') key($$('.kp span', view).at(-1)) }
