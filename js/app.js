@@ -24,7 +24,7 @@ function render() {
 function showPage(id) {
   const s = SCREENS[id], prev = SCREENS[page]; page = id; pin = status = query = ''; tests = {}; clearInterval(timer);
   if (s.view !== 'any') store.v = s.view;
-  for (const l of $$('link[data-css]')) l.disabled = l.dataset.css !== s.css;
+  for (const l of $$('link[data-css]')) l.media = l.dataset.css === s.css ? 'all' : 'not all';
   view.innerHTML = s.html; document.title = s.title + ' · eQ Care';
   nav(s.module); prepare(view); fluid(view); size(); scrollTo(0, 0);
   if (id === 'bookings' || id === 'bookings-orbit-all') upcoming();
