@@ -279,8 +279,8 @@ function key(e) {
   }, 220);
 }
 let sec, run0;
-function wash() { sec = 18 * 60 + 45; run0 = true; timer = setInterval(() => { if (!run0) return; sec++; $('.tim', view).textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0'); $('.pbar i', view).style.width = Math.min(100, sec / 12) + '%' }, 1000) }
-function pause(b) { run0 = !run0; b.textContent = run0 ? 'Pause' : 'Resume'; const s = $('.run .st', view); s.lastChild.textContent = run0 ? 'Wash running' : 'Paused' }
+function wash() { sec = 18 * 60 + 45; run0 = true; timer = setInterval(() => { if (!run0) return; sec++; $('.tim', view).textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0'); $('.pbar', view).style.setProperty('--p', Math.min(100, sec / 12) + '%') }, 1000) }
+function pause(b) { run0 = !run0; b.textContent = run0 ? 'Pause' : 'Resume'; $('.pbar', view).classList.toggle('still', !run0); const s = $('.run .st', view); s.lastChild.textContent = run0 ? 'Wash running' : 'Paused' }
 function extra(e) {
   const q = e.parentNode, b = $('b', q), n = Math.max(0, parseInt(b.textContent) + (e === q.firstElementChild ? -5 : 5)); b.textContent = n + ' min';
   $('b', q.previousElementSibling).textContent = n ? n + ' extra minutes' : 'No extra time';

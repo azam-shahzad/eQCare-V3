@@ -48,7 +48,7 @@ function glow(e) {
 }
 function charts(root, delay) {
   const go = (e, c, d) => { if (e.classList.contains(c)) return; e.classList.add(c); e.style.animationDelay = (delay / 1000 + d).toFixed(2) + 's' };
-  $$('.track>i,.tk>u,.stack>i,.pbar>i', root).forEach((e, i) => go(e, 'm-gx', Math.min(i, 9) * .1));
+  $$('.track>i,.tk>u,.stack>i,.pbar:not(.glow)>i', root).forEach((e, i) => go(e, 'm-gx', Math.min(i, 9) * .1));
   $$('.bar,.bar0', root).forEach((e, i) => go(e, 'm-gy', i * .03));
   $$('circle[stroke-dasharray][transform]', root).forEach(e => go(e, 'm-arcs', 0));
   wait(() => $$('.bar', root).forEach(particles), delay + 1150);
