@@ -32,3 +32,10 @@ The design is 1440 px wide and scales to the window. There is no phone layout ye
 | `assets/` | Icons, fonts (Inter and Manrope), the background photo |
 
 After changing a file in `screens/`, run `node tools/build.mjs`.
+
+## Dropdowns, dates and periods
+
+- `js/drops.js`: the options of every dropdown (filters, form fields, sites, roles) and what each one does.
+- `js/pick.js`: the menus themselves, the single date and the Custom period popover (`js/period.js`, from eQ Business).
+- `js/data.js`: sample figures per day behind 7 days, 30 days, Custom, SEK/DKK/NOK and the site list. Days before 29 Nov 2026 are made up; there is nothing before 30 Oct 2026.
+- Filters work on the rows that are on the page.

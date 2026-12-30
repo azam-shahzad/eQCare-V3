@@ -2,7 +2,7 @@
 (() => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const stage = $('#stage'), view = $('#view'), txt = e => e.textContent.replace(/\s+/g, ' ').trim();
-let status = '', query = '', page = null, pops = [], timer = null, zoom = 1, pin = '', last;
+let status = '', query = '', page = null, pops = [], timer = null, zoom = 1, pin = '', last, tests = {}, place = 'Main site';
 const store = { get v() { try { return localStorage.eqView || 'classic' } catch { return 'classic' } }, set v(x) { try { localStorage.eqView = x } catch {} } };
 const orbit = () => store.v === 'orbit';
 const home = m => HOME[m][orbit() ? 1 : 0];
@@ -22,11 +22,15 @@ function render() {
   showPop();
 }
 function showPage(id) {
-  const s = SCREENS[id], prev = SCREENS[page]; page = id; pin = status = query = ''; clearInterval(timer);
+  const s = SCREENS[id], prev = SCREENS[page]; page = id; pin = status = query = ''; tests = {}; clearInterval(timer);
   if (s.view !== 'any') store.v = s.view;
   for (const l of $$('link[data-css]')) l.disabled = l.dataset.css !== s.css;
   view.innerHTML = s.html; document.title = s.title + ' · eQ Care';
-  nav(s.module); prepare(view); fluid(view); size(); scrollTo(0, 0); MOTION.page(view, prev, s);
+  nav(s.module); prepare(view); fluid(view); size(); scrollTo(0, 0);
+  if (id === 'bookings' || id === 'bookings-orbit-all') upcoming();
+  if (s.module === 'console') at(place);
+  if (/dashboard|reports/.test(s.module) && !/empty/.test(id)) { DATA.hold(view); DATA.apply(view, s.module) }
+  MOTION.page(view, prev, s);
   if (id === 'console-wash') wash();
 }
 function showPop() {
@@ -83,7 +87,7 @@ function menu(b, items, m) {
 }
 /* some browsers report zoomed rects, some do not */
 const ratio = () => $('header').getBoundingClientRect().width / $('header').offsetWidth || 1;
-function closeMenu() { $$('.menu:not(.out)').forEach(MOTION.menuOut); $$('header nav button').forEach(b => b.setAttribute('aria-expanded', 'false')) }
+function closeMenu() { PICK.close(); $$('.menu:not(.out)').forEach(MOTION.menuOut); $$('header nav button').forEach(b => b.setAttribute('aria-expanded', 'false')) }
 let signed = false;
 
 /* ---------- clicks ---------- */
@@ -98,8 +102,12 @@ function prepare(root) {
   $$('.seg.v span', root).forEach((e, i) => e.setAttribute('aria-label', i % 2 ? 'Classic View' : 'Orbit View'));
   $$('.xx', root).forEach(e => e.setAttribute('aria-label', 'Close'));
   $$('.tog', root).forEach(e => { e.setAttribute('role', 'switch'); e.setAttribute('aria-checked', !/\b(f|off)\b/.test(e.className)); e.style.cursor = 'pointer' });
+  for (const i of $$('img[src$="chev.svg"]', root)) drop0(i.parentNode, 'listbox');
+  for (const e of $$('.fi', root)) if ($('img[src$="cal.svg"]', e)) drop0(e, 'dialog');
+  for (const e of $$('.ctl .seg.f span', root)) if ($('img[src$="cal.svg"]', e)) drop0(e, 'dialog');
   $$('.pgd em,.pgn em', root).forEach((e, i) => e.setAttribute('aria-label', i % 2 ? 'Next page' : 'Previous page'));
 }
+const drop0 = (e, kind) => { mark(e); e.classList.add('drop'); e.setAttribute('aria-haspopup', kind); e.setAttribute('aria-expanded', 'false') };
 function mark(e) { if (e.matches('.x')) { e.setAttribute('aria-disabled', 'true') } if (!e.hasAttribute('role')) { e.setAttribute('role', 'button'); e.tabIndex = 0 } }
 
 function run(target, el) {
@@ -107,6 +115,7 @@ function run(target, el) {
     if (t.startsWith('toast:')) toast(t.slice(6));
     else if (t === 'csv') csv();
     else if (t === 'check') check(el);
+    else if (t === 'menu') { const v = txt(el), k = $$('.flt .drop', view).findIndex(b => own(b) === 'All records' || own(b) === 'All types'); go(SCREENS[page].module); choose($$('.flt .drop', view)[k], v) }
     else if (t === 'copy') { const f = $('input', el.parentNode)?.value || $('.code', el.closest('.card'))?.textContent; navigator.clipboard?.writeText(f || '').then(() => toast('Copied.'), () => toast('Your browser blocked copying.')) }
     else if (t === '-') go(page, pops.slice(0, -1));
     else if (t === '--') go(page);
@@ -129,21 +138,27 @@ function header(t) {
   const h = $$('header .hr .btn'), i = h.indexOf(t.closest('.btn'));
   if (t.closest('.logo,.nm')) go(home('dashboard'));
   else if (t.closest('.hl .btn')) { store.v = 'orbit'; go(home(SCREENS[page].module)) }
+  else if (i === 0) drop(h[0], page, false);
   else if (i === 1) finder(); else if (i === 2) go(home('settings'));
-  else if (i >= 0) toast(['Switching role', '', '', 'The notification list', 'The account menu'][i] + ' isn’t designed yet.');
+  else if (i === 3) PICK.list(h[3], DROPS.ALERTS.map(([t, to, s]) => ({ t, s, to })), null, (t, o) => go(home(o.to)), ['Notifications', 'What needs attention']);
+  else if (i === 4) PICK.list(h[4], [{ t: 'Company settings', to: 'settings' }, { t: 'Team', to: orbit() ? 'settings-orbit-team' : 'settings-team' }, { t: 'Sign out of the console', to: 'console-pin' }], null, (t, o) => { if (o.to === 'console-pin') signed = false; go(o.to) }, ['Alex Berg', 'Admin at eqCare']);
 }
 function hit(t, root, id, popup) {
   const el = s => { const e = t.closest(s); return e && root.contains(e) ? e : null }; let e;
   if (t.matches('input,textarea') || el('.srch')) { el('.srch')?.querySelector('input').focus(); return }
   if (el('.x')) return;
   /* controls that keep their own state */
+  if (el('.mpt.auto .mb')) return again();
+  if (e = el('.ctl .seg.f span')) return period(e);
+  if (e = el('.seg.s span')) { DATA.P.cur = txt(e); return figures() }
+  if (e = el('.drop')) return drop(e, id, popup);
   if (e = el('.seg.v span')) { const o = [...e.parentNode.children].indexOf(e) === 0; return swap(o) }
   if (e = el('.node')) { const m = SCREENS[id].module; return go(`${m}-orbit-${ORBIT[m][$$('.node', root).indexOf(e)]}`) }
   if (e = el('.kp span')) return key(e);
   if (e = el('.tog')) { const on = e.getAttribute('aria-checked') !== 'true'; e.setAttribute('aria-checked', on); e.classList.remove('f', 'off'); e.classList.toggle('off0', !on); return }
   if (e = el('.stq span')) return extra(e);
   if (id === 'console-wash' && (e = el('.run .mb'))) return pause(e);
-  if ((e = el('.chk,.rx p,.ad p,.tg p')) && !el('.mb')) return check($('i,.bxk', e));
+  if ((e = el('.chk,.rx p,.ad p,.tg p')) && !el('.mb')) { check($('i,.bxk', e)); if (id === 'booking-new') DROPS.total(root); return }
   const r = find(byPrefix(id), t, root) || (!popup && find(FLOW[SCREENS[id].module], t, root));
   if (r) return run(r[0], r[1]);
   if (e = el('.bxk')) return check(e);
@@ -174,9 +189,10 @@ function seg(e, id, popup) {
   const names = [...e.parentNode.children].map(x => txt(x).replace(/\s*\d+$/, ''));
   if (set && set[name] && names.every(n => set[n])) return popup ? run('=' + set[name].slice(1)) : go(set[name]);
   if (names.includes('30 days') || names.includes('7 days')) {
-    if (m === 'reports' && name === 'Today' && /operators/.test(id)) return go('reports-operators-empty');
-    if (id === 'reports-operators-empty') return go('reports-operators');
-    if (name !== '30 days') return toast('This preview only has data for the last 30 days.'); return;
+    if (m === 'reports') { DATA.P.rep.r = name; return /empty/.test(id) ? go('reports-operators') : figures() }
+    if (/empty/.test(id)) return go(m);
+    const back = { Today: 0, '7 days': 6, '30 days': 29 }[name]; tests.period = back == null ? null : r => DATA.dayIn(txt(r)) >= DATA.REP - back;
+    for (const x of e.parentNode.children) x.classList.toggle('o', x === e); return filter();
   }
   const c = e.parentNode.matches('.s5') ? 'sel' : e.parentNode.matches('.seg') ? 'on' : 'o';
   for (const x of e.parentNode.children) x.classList.toggle(c, x === e);
@@ -185,14 +201,67 @@ function seg(e, id, popup) {
 
 /* ---------- search and status filter work on the rows that are on the page ---------- */
 view.addEventListener('input', e => { if (e.target.matches('.q')) { query = e.target.value.trim().toLowerCase(); filter() } });
+const foot = new WeakMap();
 function filter() {
-  const rows = $$('.row:not(.th),.svc', view); let n = 0;
-  const scope = $$('.card', view).filter(c => $('.row.th', c)).at(-1), list = scope && !$('.svc', view) ? $$('.row:not(.th)', scope) : rows;
+  const rows = $$('.row:not(.th),.svc', view), shown = []; let n = 0;
+  const scope = $$('.card', view).filter(c => $('.row.th', c)).at(-1), list = scope && !$('.svc', view) ? $$('.row:not(.th)', scope) : rows, all = Object.values(tests).filter(Boolean);
   const st = { Scheduled: 'Scheduled|Waiting', Services: 'Service', Add: 'Add-on' }[status] || status;
-  for (const r of list) { const s = txt(r), ok = (!query || s.toLowerCase().includes(query)) && (!st || !/Wash|Maintenance/.test(st) && new RegExp(st, 'i').test(s) || /Wash|Maintenance/.test(st) && /mainten|oil|service/i.test(s) === (st === 'Maintenance')); r.hidden = !ok; n += ok }
-  MOTION.list(list.filter(r => !r.hidden));
-  $('.nores', view)?.remove();
-  if (!n && list.length) { const d = document.createElement('div'); d.className = 'nores'; d.textContent = 'Nothing on this page matches.'; const last = list.at(-1); last.after(d); if (last.matches('.svc')) d.style.gridColumn = '1/-1' }
+  for (const r of list) {
+    const s = txt(r), ok = (!r.dataset.next || !!tests.next) && (!query || s.toLowerCase().includes(query)) && (!st || !/Wash|Maintenance/.test(st) && new RegExp(st, 'i').test(s) || /Wash|Maintenance/.test(st) && /mainten|oil|service/i.test(s) === (st === 'Maintenance')) && all.every(f => f === true || f(r));
+    r.hidden = !ok; n += ok; if (ok) shown.push(r);
+  }
+  MOTION.list(shown); $$('.nores,.mpt.auto', scope || view).forEach(e => e.remove());
+  const f = scope && $('.pgd', scope), on = query || status || all.length;
+  if (f) { if (!foot.has(f)) foot.set(f, f.innerHTML); f.innerHTML = on ? `<span>Showing ${n ? '1–' + n : 0} of ${n}</span><div><em class="x">‹</em>Page 1 of 1<em class="x">›</em></div>` : foot.get(f) }
+  if (!n && list.length) {
+    const d = document.createElement('div'), last = list.at(-1), plain = last.matches('.svc') || SCREENS[page].module === 'dashboard'; d.className = plain ? 'nores' : 'mpt auto'; d.style.gridColumn = '1/-1';
+    if (plain) d.textContent = 'Nothing on this page matches.';
+    else { d.innerHTML = '<h3>Nothing matches</h3><p>Try clearing filters or broadening your search.</p><span class="mb">Clear filters</span>'; mark($('.mb', d)) }
+    last.after(d);
+  }
+}
+/* back to the page as designed */
+function again() { const p = page; page = null; showPage(p) }
+
+/* ---------- dropdowns, dates and periods: options are in drops.js, the menus in pick.js, the figures in data.js ---------- */
+const label = b => [...b.childNodes].find(n => n.nodeType === 3 && n.nodeValue.trim()) || b.lastChild;
+const own = b => label(b).textContent.replace(/\s+/g, ' ').trim();
+function drop(b, id, popup) {
+  if (b.getAttribute('aria-haspopup') === 'dialog') return PICK.date(b, own(b), DATA.REP, v => { label(b).nodeValue = v });
+  const o = DROPS.options(b, id, SCREENS[id].module, popup, popup ? $('#ov') : view); if (!o) return;
+  PICK.list(b, o.list, own(b), v => choose(b, v, o, id, popup));
+}
+function choose(b, v, o, id = page, popup = false) {
+  o ||= DROPS.options(b, id, SCREENS[id].module, popup, view); if (!o || own(b) === v) return;
+  if (o.key != null && !popup && /-(empty|filter)$/.test(page)) { const k = $$('.flt .drop', view).indexOf(b); go(page.replace(/-(empty|filter)$/, '')); return choose($$('.flt .drop', view)[k], v) }
+  label(b).nodeValue = v; b.classList.remove('plh'); b.classList.add('set');
+  if (o.role) { b.setAttribute('aria-label', 'Role: ' + v); if (v !== 'Admin') { go(signed ? home('console') : 'console-pin'); toast('A wash operator only sees the console.') } else toast('Admin sees every module.') }
+  else if (o.site) { DATA.P.site = v; figures() }
+  else if (o.console) { place = v; if (/pin/.test(page)) return; if (/queue|orbit/.test(page)) again(); else go(home('console')) }
+  else if (o.saved) toast('Preview only. Nothing was saved.');
+  else if (o.key != null) { tests[o.key] = o.test(v); if (SCREENS[id].module === 'bookings' && /^(All dates|Upcoming|Today|Last)/.test(v)) tests.next = v === 'Upcoming'; filter() }
+  else if (id === 'booking-new') { const c = o.form === 'Company' && DROPS.COMPANY[v.split(', ')[0]]; if (c) $('#ov input[aria-label="Vehicle"]').value = c[1]; DROPS.total($('#ov')) }
+}
+function figures() { DATA.apply(view, SCREENS[page].module); if (query || status) filter(); MOTION.fresh(view) }
+function period(e) {
+  const p = DATA.P.dash, i = [...e.parentNode.children].indexOf(e);
+  if (i < 2) { p.r = ['7 days', '30 days'][i]; return figures() }
+  PICK.period(e, p.r === 'custom' ? p.c : null, DATA.CFG, c => { p.r = 'custom'; p.c = c; figures() });
+}
+/* bookings that are still to come, shown when All dates is set to Upcoming */
+function upcoming() {
+  const first = $('.row.b:not(.th)', view), short = SCREENS[page].view === 'orbit'; if (!first) return;
+  DROPS.UPCOMING.slice().reverse().forEach(([who, plate, what, day, time, sum]) => {
+    const r = first.cloneNode(true), c = r.children, set = (e, t) => { label(e).nodeValue = t }; r.hidden = true; r.dataset.next = 1;
+    set(c[0], who); set(c[1], plate); c[2].textContent = what; set(c[3], short ? day.replace(' 2026', '') : day); $('.cap', c[3]).textContent = time; set(c[4], sum); set(c[5], 'Scheduled'); c[5].style.color = '#f2c94c'; first.parentNode.insertBefore(r, first);
+  });
+}
+/* the console of another site: nothing is booked there */
+function at(name) {
+  const b = $('.r2 .drop', view); if (b) label(b).nodeValue = name; if (name === 'Main site' || !/queue|orbit/.test(page)) return;
+  const box = $('.scr', view) || $('.body', view), d = document.createElement('div'); for (const e of box.children) e.hidden = true;
+  d.className = 'g card'; d.innerHTML = '<div class="mpt auto"><h3></h3><p>New bookings for this site show up here.</p></div>'; $('h3', d).textContent = 'Nothing is booked at ' + name; box.append(d);
+  const h = $('.rdo h4', view); if (h) { h.textContent = '0'; $$('.rdo>div', view).forEach((e, i) => { e.textContent = i ? '' : 'Nothing booked' }) }
 }
 function csv() {
   const rows = $$('.row', view).map(r => [...r.children].map(c => '"' + txt(c).replace(/"/g, '""') + '"').join(','));
@@ -242,7 +311,7 @@ addEventListener('keydown', e => {
 });
 let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2800) }
 $('#head').outerHTML = HEADER;
-$$('header .hr .btn').forEach((b, i) => { b.setAttribute('role', 'button'); b.tabIndex = 0; b.setAttribute('aria-label', ['Role: Admin', 'Find a screen', 'Settings', 'Notifications', 'Account'][i]) });
+$$('header .hr .btn').forEach((b, i) => { b.setAttribute('role', 'button'); b.tabIndex = 0; b.setAttribute('aria-label', ['Role: Admin', 'Find a screen', 'Settings', 'Notifications', 'Account'][i]); if (i === 0) drop0(b, 'listbox'); if (i > 2) { b.setAttribute('aria-haspopup', 'listbox'); b.setAttribute('aria-expanded', 'false') } });
 $$('header .hl .btn').forEach(b => { b.setAttribute('role', 'button'); b.tabIndex = 0 });
 addEventListener('resize', size);
 const sync = () => { if (last !== location.hash) render() }; addEventListener('popstate', sync); addEventListener('hashchange', sync); render();

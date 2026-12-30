@@ -3,6 +3,7 @@
    Target: 'screen-id'  open that page          '+screen-id' open that popup on top
            '-'          close the top popup     '--'         close all popups
            'toast:…'    show a message          'a | b'      do both
+   Everything with an arrow (dropdowns) is in drops.js, the period buttons are in data.js.
    The first matching rule wins: the open popup or page first, then its module, then ALL. */
 const NOTE = 'toast:Preview only. Nothing was saved.';
 const NOOP = 'toast:Preview only. This button doesn’t do anything yet.';
@@ -70,13 +71,10 @@ const FLOW = {
   /* ---------- pages, by module ---------- */
   dashboard:[
     ['.cta',/reorder/i,'toast:Reordering the queue isn’t designed yet.'],['.cta',/booking/i,'@bookings'],['.cta',/invoice/i,'@invoices'],
-    ['.site',null,'toast:Main site is the only site with data here.'],
     ['.row:not(.th)',/#\d/,'@invoices'],['.row:not(.th)',null,'@bookings'],
-    ['.seg.f span',/7 days|Custom/,'toast:This preview only has data for the last 30 days.'],
-    ['.seg.s span',/DKK|NOK/,'toast:This preview only draws the SEK chart.'],
   ],
   console:[
-    ['.r2 .btn',/sign out/i,'console-pin | toast:Signed out.'],['.r2 .btn',/site/i,'toast:Main site is the only site with data here.'],
+    ['.r2 .btn',/sign out/i,'console-pin | toast:Signed out.'],
     ['.new',/drop-in/i,'+dropin-company'],
     ['.mb',/review/i,'+console-review'],['.mb',/start early/i,'+console-start-early'],['.mb',/mark no-show/i,'+console-review'],['.mb',/start anyway/i,'+console-start'],
     ['.mb',/next wash/i,'@console'],
@@ -92,7 +90,7 @@ const FLOW = {
   ],
   bookings:[
     ['.new',null,'+booking-new'],['.bak',null,'@bookings'],['.plt',null,'bookings-vehicle'],['.mb',/open/i,'+booking-details'],
-    ['.mb',/clear/i,'bookings'],['.flt .btn',/all dates/i,'bookings-empty'],['.flt .btn',/upcoming/i,'bookings'],['.row:not(.th)',null,'+booking-details'],
+    ['.mb',/clear/i,'bookings'],['.row:not(.th)',null,'+booking-details'],
   ],
   customers:[
     ['.imp2',null,'+companies-import'],['.new',/company/i,'+company-new'],['.new',/add customer/i,'+person-new'],['.new',/billing/i,'+billing-cycle'],
@@ -120,16 +118,16 @@ const FLOW = {
   'services-orbit-recipes':[['.mb',/edit/i,'+recipe-edit'],['.mb',/delete/i,'+recipe-delete']],
   maintenance:[
     ['.s4>div',/^due at/i,'maintenance'],['.s4>div',/^no home/i,'maintenance-home'],['.s4>div',/^service int/i,'maintenance-intervals'],
-    ['.new',null,'+interval-new'],['.flt .btn',/main site/i,'maintenance-empty'],['.flt .btn',/åre/i,'maintenance'],
+    ['.new',null,'+interval-new'],
     ['.mb',/remove|set home/i,NOTE],
   ],
   invoices:[
     ['.new',/generate/i,'+invoices-generate'],['.new',/mark ready/i,'invoices | '+NOTE],['.selb .btn',null,'invoices'],['.iv .bxk',null,'invoices-selected'],
-    ['.mb',/clear/i,'invoices'],['.flt .btn',/all sync/i,'invoices-empty'],['.flt .btn',/^synced/i,'invoices'],
+    ['.mb',/clear/i,'invoices'],
   ],
   reports:[['.flt .btn',/export/i,'csv']],
-  audit:[['.flt .btn',/all records/i,'audit-filter'],['.mb',/clear/i,'audit'],['.mnu p,.al9',null,'audit']],
-  emails:[['.flt .btn',/all types/i,'emails-filter'],['.mb',/clear/i,'emails'],['.mnu p,.al9',null,'emails']],
+  audit:[['.mb',/clear/i,'audit'],['.mnu p,.al9',null,'menu']],
+  emails:[['.mb',/clear/i,'emails'],['.mnu p,.al9',null,'menu']],
   settings:[
     ['.new',/site/i,'+site-new'],['.new',/washer/i,'+washer-new'],['.new',/review/i,'+review-new'],['.new',/save/i,NOTE],
     ['.mb',/invite/i,'+member-invite'],['.mb',/pin/i,'+pin-set'],['.btn',/edit company/i,'settings'],
@@ -171,6 +169,5 @@ const ALL_POPUPS = [
 ];
 const ALL_PAGES = [
   ['.pgd em:not(.x),.pgn em:not(.x)',null,'toast:This preview only has the first page.'],
-  ['.flt .btn:not(.srch)',null,'toast:This filter’s options aren’t designed yet.'],
   ['.mb,.new,.pick',null,NOOP],
 ];

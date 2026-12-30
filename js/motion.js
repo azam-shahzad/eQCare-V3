@@ -150,5 +150,7 @@ function nav(n, from) {
 }
 function menu(d, key) { [...d.children].forEach((a, i) => a.style.setProperty('--i', i)); if (!first.has(key)) { first.add(key); d.classList.add('first') } }
 function menuOut(d) { if (RM) return d.remove(); d.classList.add('out'); setTimeout(() => d.remove(), 120) }
-return { page, list, open, close, nav, menu, menuOut };
+/* figures and charts of an open page changed */
+function fresh(root) { if (RM) return; charts(root, 0); count(root) }
+return { page, fresh, list, open, close, nav, menu, menuOut };
 })();
