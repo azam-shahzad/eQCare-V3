@@ -22,18 +22,20 @@ function rise(n, frames, o) { if (!n.matches('.g') && $('.g', n)) { for (const c
 const up = (n, y, duration) => rise(n, [{ opacity: 0, translate: `0 ${y}px` }, { opacity: 1, translate: '0 0' }], { duration });
 const list = nodes => { if (!RM) nodes.forEach((n, i) => swapIn(n, Math.min(i, 14) * 45)) };
 
-/* the rows of a list roll in one after another, like a wave */
+/* the rows of a list come from the front, one after another: each is a tile near the viewer that fades in, drops and opens into its row */
 const ROW = '.row:not(.th)', rowsIn = r => $$(ROW + ',.svc', r).filter(e => e.offsetParent);
+const at = (y, z, tilt, wide) => `perspective(900px) translateY(${y}px) translateZ(${z}px) rotateX(${tilt}deg) scaleX(${wide})`;
 function wave(rows, delay = 0) {
   if (RM) return;
   rows.forEach((r, i) => {
     r.getAnimations().forEach(a => a.cancel());
+    const tile = r.matches('.row') ? { backgroundColor: '#2b373d', borderRadius: '16px', boxShadow: 'inset 0 0 0 1px #ffffff38' } : {};
     r.animate([
-      { opacity: 0, translate: '-22px 30px', rotate: '.7deg', easing: 'cubic-bezier(.22,.8,.36,1)' },
-      { opacity: 1, translate: '7px -7px', rotate: '-.25deg', offset: .5, easing: 'ease-in-out' },
-      { opacity: 1, translate: '-2px 2px', rotate: '.08deg', offset: .76, easing: 'ease-in-out' },
-      { opacity: 1, translate: '0 0', rotate: '0deg' }
-    ], { duration: 900, delay: delay + Math.min(i, 14) * 65, fill: 'backwards' });
+      { opacity: 0, transform: at(-46, 150, -34, .8), ...tile, easing: 'cubic-bezier(.3,.6,.35,1)' },
+      { opacity: 1, transform: at(-12, 60, -10, .92), ...tile, offset: .45, easing: 'cubic-bezier(.3,.1,.3,1)' },
+      { opacity: 1, transform: at(4, 0, 2, 1), offset: .8, easing: 'ease-out' },
+      { opacity: 1, transform: at(0, 0, 0, 1) }
+    ], { duration: 950, delay: delay + Math.min(i, 14) * 80, fill: 'backwards' });
   });
 }
 
