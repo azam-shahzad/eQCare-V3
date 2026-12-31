@@ -30,6 +30,7 @@ function showPage(id) {
   if (id === 'bookings' || id === 'bookings-orbit-all') upcoming();
   if (s.module === 'console') at(place);
   if (/dashboard|reports/.test(s.module) && !/empty/.test(id)) { DATA.hold(view); DATA.apply(view, s.module) }
+  if (/audit|bookings/.test(s.module) && !/-(empty|filter)$/.test(id) && $('.seg.f', view) && DATA.PERIOD[s.module].r !== '30 days') within(s.module);
   MOTION.page(view, prev, s);
   if (id === 'console-wash') wash();
   if (id === 'console-done' && sec) done();
@@ -114,7 +115,7 @@ function prepare(root) {
   $$('.tog', root).forEach(e => { e.setAttribute('role', 'switch'); e.setAttribute('aria-checked', !/\b(f|off)\b/.test(e.className)); e.style.cursor = 'pointer' });
   for (const i of $$('img[src$="chev.svg"]', root)) drop0(i.parentNode, 'listbox');
   for (const e of $$('.fi', root)) if ($('img[src$="cal.svg"]', e)) drop0(e, 'dialog');
-  for (const e of $$('.ctl .seg.f span', root)) if ($('img[src$="cal.svg"]', e)) drop0(e, 'dialog');
+  for (const e of $$('.seg.f:not(.fl) span', root)) if ($('img[src$="cal.svg"]', e)) drop0(e, 'dialog');
   $$('.pgd em,.pgn em', root).forEach((e, i) => e.setAttribute('aria-label', i % 2 ? 'Next page' : 'Previous page'));
 }
 const drop0 = (e, kind) => { mark(e); e.classList.add('drop'); e.setAttribute('aria-haspopup', kind); e.setAttribute('aria-expanded', 'false') };
@@ -159,7 +160,7 @@ function hit(t, root, id, popup) {
   if (el('.x')) return;
   /* controls that keep their own state */
   if (el('.mpt.auto .mb')) return again();
-  if (e = el('.ctl .seg.f span')) return period(e);
+  if (!popup && (e = el('.seg.f:not(.fl) span'))) return period(e);
   if (e = el('.seg.s span')) { DATA.P.cur = txt(e); return figures() }
   if (e = el('.drop')) return drop(e, id, popup);
   if (e = el('.seg.v span')) { const o = [...e.parentNode.children].indexOf(e) === 0; return swap(o) }
@@ -199,12 +200,6 @@ function seg(e, id, popup) {
   const set = popup && id.startsWith('site-') ? TABS.site : /^company-/.test(id) ? TABS.company : /^person-/.test(id) ? TABS.person : TABS[m];
   const names = [...e.parentNode.children].map(x => txt(x).replace(/\s*\d+$/, ''));
   if (set && set[name] && names.every(n => set[n])) return popup ? run('=' + set[name].slice(1)) : go(set[name]);
-  if (names.includes('30 days') || names.includes('7 days')) {
-    if (m === 'reports') { DATA.P.rep.r = name; return /empty/.test(id) ? go('reports-operators') : figures() }
-    if (/empty/.test(id)) return go(m);
-    const back = { Today: 0, '7 days': 6, '30 days': 29 }[name]; tests.period = back == null ? null : r => DATA.dayIn(txt(r)) >= DATA.REP - back;
-    for (const x of e.parentNode.children) x.classList.toggle('o', x === e); return filter();
-  }
   const c = e.parentNode.matches('.s5') ? 'sel' : e.parentNode.matches('.seg') ? 'on' : 'o';
   for (const x of e.parentNode.children) x.classList.toggle(c, x === e);
   if (!popup) { status = /^all/i.test(txt(e)) ? '' : txt(e).match(/^[A-Za-z-]+/)[0]; filter() }
@@ -218,7 +213,7 @@ function filter() {
   const scope = $$('.card', view).filter(c => $('.row.th', c)).at(-1), list = scope && !$('.svc', view) ? $$('.row:not(.th)', scope) : rows, all = Object.values(tests).filter(Boolean);
   const st = { Scheduled: 'Scheduled|Waiting', Services: 'Service', Add: 'Add-on' }[status] || status;
   for (const r of list) {
-    const s = txt(r), ok = (!r.dataset.next || !!tests.next) && (!query || s.toLowerCase().includes(query)) && (!st || !/Wash|Maintenance/.test(st) && new RegExp(st, 'i').test(s) || /Wash|Maintenance/.test(st) && /mainten|oil|service/i.test(s) === (st === 'Maintenance')) && all.every(f => f === true || f(r));
+    const s = txt(r), ok = (!r.dataset.next || !!tests.next || status === 'Scheduled') && (!query || s.toLowerCase().includes(query)) && (!st || !/Wash|Maintenance/.test(st) && new RegExp(st, 'i').test(s) || /Wash|Maintenance/.test(st) && /mainten|oil|service/i.test(s) === (st === 'Maintenance')) && all.every(f => f === true || f(r));
     r.hidden = !ok; n += ok; if (ok) shown.push(r);
   }
   MOTION.list(shown); $$('.nores,.mpt.auto', scope || view).forEach(e => e.remove());
@@ -250,16 +245,28 @@ function choose(b, v, o, id = page, popup = false) {
   else if (o.site) { DATA.P.site = v; figures() }
   else if (o.console) { place = v; if (/pin/.test(page)) return; if (/queue|orbit/.test(page)) again(); else go(home('console')) }
   else if (o.saved) toast('Preview only. Nothing was saved.');
-  else if (o.key != null) { tests[o.key] = o.test(v); if (SCREENS[id].module === 'bookings' && /^(All dates|Upcoming|Today|Last)/.test(v)) tests.next = v === 'Upcoming'; filter() }
+  else if (o.key != null) { tests[o.key] = o.test(v); filter() }
   else if (id === 'booking-new') { const c = o.form === 'Company' && DROPS.COMPANY[v.split(', ')[0]]; if (c) $('#ov input[aria-label="Vehicle"]').value = c[1]; DROPS.total($('#ov')) }
 }
 function figures() { DATA.apply(view, SCREENS[page].module); if (query || status) filter(); MOTION.fresh(view) }
+/* one period filter for every module: 7 days, 30 days, Custom */
 function period(e) {
-  const p = DATA.P.dash, i = [...e.parentNode.children].indexOf(e);
-  if (i < 2) { p.r = ['7 days', '30 days'][i]; return figures() }
-  PICK.period(e, p.r === 'custom' ? p.c : null, DATA.CFG, c => { p.r = 'custom'; p.c = c; figures() });
+  const m = SCREENS[page].module, p = DATA.PERIOD[m], i = [...e.parentNode.children].indexOf(e), use = (r, c) => {
+    p.r = r; if (c) p.c = c;
+    if (/-(empty|filter)$/.test(page)) return go(page.replace(/-(empty|filter)$/, ''));
+    m === 'dashboard' || m === 'reports' ? figures() : within(m);
+  };
+  if (i < 2) return use(['7 days', '30 days'][i]);
+  PICK.period(e, p.r === 'custom' ? p.c : null, DATA.cfg(m), c => use('custom', c));
 }
-/* bookings that are still to come, shown when All dates is set to Upcoming */
+/* Audit log and Bookings: keep the rows of the chosen days */
+function within(m) {
+  const p = DATA.PERIOD[m], r = DATA.span(m), t = $('.title p', view); DATA.paint(view, m);
+  tests.period = p.r === '30 days' ? null : e => { const d = DATA.dayIn(txt(e)); return d >= r.a && d <= r.b }; tests.next = m === 'bookings' && r.b > DATA.DASH;
+  if (m === 'audit' && t) t.textContent = `${r.name}, newest first. Entries can’t be edited.`;
+  filter();
+}
+/* bookings that are still to come, shown for a custom period that goes past today, and under Scheduled */
 function upcoming() {
   const first = $('.row.b:not(.th)', view), short = SCREENS[page].view === 'orbit'; if (!first) return;
   DROPS.UPCOMING.slice().reverse().forEach(([who, plate, what, day, time, sum]) => {

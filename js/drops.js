@@ -38,7 +38,6 @@ const values = (root, i) => [...new Set([...root.querySelectorAll('.row:not(.th)
 const day = (a, b) => r => { const d = DATA.dayIn(txt(r)); return d >= a && d <= b }, T = DATA.REP;
 const FILTER = {
   bookings: [
-    [/^(All dates|Upcoming|Today|Last \d+ days)$/, { 'All dates': null, Upcoming: r => day(T, 1e9)(r) && /Scheduled/.test(txt(r)), Today: day(T, T), 'Last 7 days': day(T - 6, T), 'Last 30 days': day(T - 29, T) }],
     [/^(All payers|Company|Direct pay|Own fleet)$/, { 'All payers': null, Company: r => txt(r.querySelector('.cap')) === 'Company', 'Direct pay': r => txt(r.querySelector('.cap')) === 'Direct pay', 'Own fleet': r => txt(r.querySelector('.cap')) === 'Own fleet' }]],
   customers: [[/./, { 'All status': null, Active: state('Active'), Inactive: state('Inactive') }]],
   invoices: [

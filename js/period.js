@@ -14,7 +14,7 @@ const D=(n,y)=>{const d=dt(n);return d.getUTCDate()+' '+MAB[d.getUTCMonth()]+(y?
 function label(p,c,full){const a=p.a,b=p.b;if(p.m==='y')return a===b?String(a):a+' – '+b;
   const Y=of('y',c.now),ya=of('y',st(p.m,a)),yb=of('y',st(p.m,b)),y=v=>full?' '+v:v===Y?'':" '"+String(v).slice(2),q=u=>p.m==='d'?D(u):MAB[u%12];
   if(a===b)return q(a)+y(ya);
-  if(ya!==yb)return q(a)+(y(ya)||' '+ya)+' – '+q(b)+(y(yb)||' '+yb);
+  if(ya!==yb)return q(a)+y(ya)+' – '+q(b)+(y(yb)||' '+yb);
   return (p.m==='d'&&of('m',a)===of('m',b)?dt(a).getUTCDate():q(a))+' – '+q(b)+y(yb)}
 const count=p=>{const n=p.b-p.a+1,w={d:'day',m:'month',y:'year'}[p.m];return p.m==='y'&&n===1?String(p.a):n+' '+w+(n===1?'':'s')};
 /* the choice shown when the popover opens */

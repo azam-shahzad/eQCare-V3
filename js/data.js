@@ -23,14 +23,20 @@ const S = {
   DKK: at({ 10: 425 }), NOK: at({ 10: 520 }),
 };
 const SITES = { 'Main site': 2, 'QA Site Åre': 1, test: 4, 'QA-Helsinki site': 1 };
-const P = { dash: { r: '30 days', c: null }, rep: { r: '30 days', c: null }, site: 'Main site', cur: 'SEK' };
+const P = { dash: { r: '30 days', c: null }, rep: { r: '30 days', c: null }, audit: { r: '30 days', c: null }, book: { r: '30 days', c: null }, site: 'Main site', cur: 'SEK' };
 const CFG = { now: DASH, max: DASH, min: FIRST, y0: 2026, q: [[2026 * 12 + 10, 2026 * 12 + 10], [2026 * 12 + 11, 2026 * 12 + 11], [2026 * 12 + 9, 2026 * 12 + 11, 'All data']] };
 
+const REPCFG = { ...CFG, now: REP, max: REP }, BOOKCFG = { ...CFG, max: dn(2027, 0, 31), q: [[2026 * 12 + 11, 2026 * 12 + 11], [2027 * 12, 2027 * 12], [2026 * 12 + 9, 2026 * 12 + 11, 'All data']] };
+const PERIOD = { dashboard: P.dash, reports: P.rep, audit: P.audit, bookings: P.book }, cfg = m => m === 'dashboard' ? CFG : m === 'bookings' ? BOOKCFG : REPCFG;
+const span = m => range(PERIOD[m], cfg(m).now, cfg(m));
+/* the 7 days, 30 days and Custom buttons are the same in every module */
+const paint = (v, m) => $$('.seg.f:not(.fl) span', v).forEach((e, i) => { const p = PERIOD[m]; e.classList.toggle('on', ['7 days', '30 days', 'custom'][i] === p.r); if (i === 2) e.lastChild.nodeValue = p.r === 'custom' ? eqPick.label(p.c, cfg(m)) : 'Custom' });
+
 /* ---------- a period: first and last day, words for it ---------- */
-function range(p, now) {
-  const back = { Today: 0, '7 days': 6, '90 days': 89, 'This year': now - dn(2026, 0, 1) }[p.r];
-  if (p.r === 'custom') { const [a, b] = eqPick.range(p.c, CFG), t = eqPick.label(p.c, CFG); return words(a, b, t, / – /.test(t) ? 'from ' + t.replace(' – ', ' to ') : (p.c.m === 'd' ? 'on ' : 'in ') + t) }
-  const w = { Today: ['Today', 'today'], '7 days': ['Last 7 days', 'in the last 7 days'], '90 days': ['Last 90 days', 'in the last 90 days'], 'This year': ['This year', 'this year'] }[p.r];
+function range(p, now, C = now === REP ? REPCFG : CFG) {
+  const back = { '7 days': 6, '30 days': 29 }[p.r];
+  if (p.r === 'custom') { const [a, b] = eqPick.range(p.c, C), t = eqPick.label(p.c, C); return words(a, b, t, / – /.test(t) ? 'from ' + t.replace(' – ', ' to ') : (p.c.m === 'd' ? 'on ' : 'in ') + t) }
+  const w = { '7 days': ['Last 7 days', 'in the last 7 days'], '30 days': ['Last 30 days', 'in the last 30 days'] }[p.r];
   return words(now - back, now, w[0], w[1]);
 }
 const words = (a, b, name, say) => ({ a, b, n: b - a + 1, name, say, eye: name.replace(/^Last /, '').toUpperCase() });
@@ -121,11 +127,11 @@ function rows(list, r, total) {
 /* ---------- Reports ---------- */
 const scale = (s, f) => s.replace(/\d{1,3}(?:[ \u00a0]\d{3})+|\d+/, x => sp(+x.replace(/[ \u00a0]/g, '') * f));
 function reports(v) {
-  const std = P.rep.r === '30 days'; $$('.sgt.w span', v).forEach(e => e.classList.toggle('o', e.textContent === P.rep.r)); if (std) return;
+  const std = P.rep.r === '30 days'; paint(v, 'reports'); if (std) return;
   const r = range(P.rep, REP), o = k => over(k, r), w = o('wash'), m = o('rrev'), kr = sp(m) + ' kr', f = w / 42, fr = m / 23364, dl = k => { const c = change(k, r); return c == null ? '<span>No earlier days to compare with</span>' : `<span style="color:${c < 0 ? '#f28a6f' : '#8fe6c3'}">${pc(c)} vs prior ${days(r.n)}</span>` };
   const full = eqPick.label({ m: 'd', a: Math.max(r.a, r.n > 62 ? dn(2026, 0, 1) : 0), b: r.b }, CFG, true).replace(' – ', ' to ');
-  put($('.title p', v), r.n === 1 ? `Today, ${full}` : `${r.name}, ${full}`);
-  const s = $$('.s4>div', v); if (s.length) { put($('b', s[0]), kr); put($('.sh', s[0]), dl('rrev')); put($('b', s[1]), w); put($('.sh', s[1]), dl('wash')); put($('b', s[2]), active(74, r)); put($('b', s[3]), w ? '1m 23s' : '—'); put($('.sh', s[3]), r.n === 1 ? 'No washes today yet' : 'Sample figure') }
+  put($('.title p', v), P.rep.r === 'custom' ? full : `${r.name}, ${full}`);
+  const s = $$('.s4>div', v); if (s.length) { put($('b', s[0]), kr); put($('.sh', s[0]), dl('rrev')); put($('b', s[1]), w); put($('.sh', s[1]), dl('wash')); put($('b', s[2]), active(74, r)); put($('b', s[3]), w ? '1m 23s' : '—'); put($('.sh', s[3]), r.n === 1 ? 'One day only' : 'Sample figure') }
   const ops = spread(Math.round(28 * f), [12, 8, 3, 2, 2, 1]), top = card(v, '.s3>div', /Top operator/); put(top && $('b', top), w ? `QA-Operator C, ${many(ops[0] || 1, 'wash')}` : 'No washes');
   const k3 = $$('.s2>div', v); if (k3.length === 3 && /Cancelled/.test(k3[1].textContent)) [w, o('cancel'), o('noshow')].forEach((n, i) => put($('b', k3[i]), n));
   for (const e of $$('.cht', v)) { const isRev = /Revenue/.test(kept.get($('h3', e))?.[0] || $('h3', e).textContent); put($('h3', e), (isRev ? 'Revenue ' : 'Washes ') + per(r)); put($('.hd b', e), isRev ? kr : w); chart($('.pl0', e), isRev ? 'rrev' : 'wash', r, isRev ? 'kr' : '') }
@@ -159,9 +165,9 @@ const hold = v => { touched.clear(); for (const e of $$('*', v)) if (!e.closest(
 function apply(v, module) {
   for (const e of touched) if (!v.contains(e)) touched.delete(e);
   const std = module === 'dashboard' ? P.dash.r === '30 days' && P.site === 'Main site' && P.cur === 'SEK' : P.rep.r === '30 days';
-  if (module === 'dashboard') $$('.ctl .seg.f span', v).forEach((e, i) => { e.classList.toggle('on', ['7 days', '30 days', 'custom'][i] === P.dash.r); if (i === 2) e.lastChild.nodeValue = P.dash.r === 'custom' ? eqPick.label(P.dash.c, CFG) : 'Custom' });
+  if (module === 'dashboard') paint(v, 'dashboard');
   if (std) { [...touched].forEach(back); $$('.nores', v).forEach(e => e.remove()); $$('.row', v).forEach(e => { e.hidden = false }); if (module === 'reports') reports(v); return $$('.seg.s span', v).forEach((e, i) => e.classList.toggle('on', !i)) }
   module === 'dashboard' ? dashboard(v) : reports(v);
 }
-return { P, CFG, SITES, hold, apply, dayIn, REP, DASH };
+return { P, PERIOD, cfg, span, paint, CFG, SITES, hold, apply, dayIn, REP, DASH };
 })();

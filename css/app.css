@@ -106,3 +106,5 @@ html{scrollbar-width:thin;scrollbar-color:#3a454b transparent}
 .rw9 p{display:flex;align-items:center;justify-content:space-between;height:54px;border-bottom:1px solid #ffffff17;color:#a9b3b8;font-size:15px}.rw9 b{font:600 16px/22px Inter;color:#f1f5f7}
 .rw9 .tot{height:76px;border-bottom:0}.rw9 .tot b{font:700 34px/42px Manrope}
 .fin .mb{width:100%;margin-top:auto}.fin .mb svg{transition:transform .2s}.fin .mb:hover svg{transform:translateX(4px)}
+/* the period filter next to the smaller Orbit buttons */
+.pan .flt .seg.f{height:36px;font-size:13px;flex:none}.pan .flt .seg.f span{height:28px;padding:0 12px}.flt .seg.f{flex:none}.flt .sr{min-width:120px;flex-shrink:1}
