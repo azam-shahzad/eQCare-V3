@@ -217,7 +217,7 @@ function filter(typing) {
     const s = txt(r), ok = (!r.dataset.next || !!tests.next || status === 'Scheduled') && (!query || s.toLowerCase().includes(query)) && (!st || !/Wash|Maintenance/.test(st) && new RegExp(st, 'i').test(s) || /Wash|Maintenance/.test(st) && /mainten|oil|service/i.test(s) === (st === 'Maintenance')) && all.every(f => f === true || f(r));
     r.hidden = !ok; n += ok; if (ok) shown.push(r);
   }
-  typing ? MOTION.list(shown) : MOTION.wave(shown); $$('.nores,.mpt.auto', scope || view).forEach(e => e.remove());
+  typing ? MOTION.list(shown) : (MOTION.wave(shown), shown.forEach(MOTION.count)); $$('.nores,.mpt.auto', scope || view).forEach(e => e.remove());
   const f = scope && $('.pgd', scope), on = query || status || all.length;
   if (f) { if (!foot.has(f)) foot.set(f, f.innerHTML); f.innerHTML = on ? `<span>Showing ${n ? '1–' + n : 0} of ${n}</span><div><em class="x">‹</em>Page 1 of 1<em class="x">›</em></div>` : foot.get(f) }
   if (!n && list.length) {
@@ -265,7 +265,7 @@ function within(m) {
   const p = DATA.PERIOD[m], r = DATA.span(m), t = $('.title p', view); DATA.paint(view, m);
   tests.period = p.r === '30 days' ? null : e => { const d = DATA.dayIn(txt(e)); return d >= r.a && d <= r.b }; tests.next = m === 'bookings' && r.b > DATA.DASH;
   if (m === 'audit' && t) t.textContent = `${r.name}, newest first. Entries can’t be edited.`;
-  filter();
+  filter(); if (page) MOTION.fresh(view);
 }
 /* bookings that are still to come, shown for a custom period that goes past today, and under Scheduled */
 function upcoming() {
