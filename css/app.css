@@ -84,6 +84,8 @@ html{scrollbar-width:thin;scrollbar-color:#3a454b transparent}
 #view>main>*{flex:none}
 /* the other Classic pages the same way: background, header and title stay, only the content moves */
 #view .imp:has(>.body){height:var(--h)!important}
+/* Orbit View: this layer spans the whole page above the dial, so only its boxes take clicks */
+#view .imp:not(:has(>.body)){pointer-events:none}#view .imp:not(:has(>.body))>*{pointer-events:auto}
 #view .imp>.body{left:0;bottom:0;width:100%;margin-top:-8px;padding:8px 24px 40px;overflow-y:auto;scrollbar-width:none}
 #view .imp>.body>*{flex:none}
 /* Orbit View: nothing moves except the boxes on the right */
