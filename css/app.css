@@ -66,6 +66,8 @@ header>.menu{display:block;position:absolute;top:54px;min-width:220px;padding:8p
 /* ---------- size and scroll, same as eQ Business: the 1440 x 900 design is scaled so its height fits the window,
    the width stretches (--w, --h come from size() in app.js) ---------- */
 html{scrollbar-width:thin;scrollbar-color:#3a454b transparent}
+/* no page scrollbar: it took room when it came and went, so the background and the boxes moved on every click */
+html.fit,html.fit #ov{scrollbar-width:none}html.fit::-webkit-scrollbar,html.fit #ov::-webkit-scrollbar{display:none}
 #stage{width:var(--w)}
 #stage>header{width:calc(100% - 48px)}
 #stage .bg .p{width:100%;top:calc(var(--w)*-.4445);height:calc(var(--w)*1.7778);background-size:100% auto}

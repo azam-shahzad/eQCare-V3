@@ -53,6 +53,7 @@ function showPop() {
 
 /* ---------- same scaling as eQ Business: fits the window's height, stretches to its width ---------- */
 function size() {
+  document.documentElement.classList.toggle('fit', innerWidth >= 864);   /* narrower windows scroll sideways and keep the scrollbar */
   zoom = Math.max(.6, Math.min(document.documentElement.clientWidth / 1440, innerHeight / 900));
   const h = innerHeight / zoom, fixed = $('.scr,main,.imp>.body', view), css = document.documentElement.style;
   stage.style.zoom = zoom;
