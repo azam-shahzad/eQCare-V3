@@ -11,7 +11,7 @@ const wait = (f, ms) => later.push(setTimeout(f, ms));
 /* ---------- content sharpens; never a filter on a glass box ---------- */
 const glass = n => n.matches('.g') || $('.g', n);
 function each(n, fn, depth = 0) {
-  if (n.nodeType !== 1 || /^(SCRIPT|STYLE|svg)$/i.test(n.tagName) || n.matches('.eqg,.ptl')) return;
+  if (n.nodeType !== 1 || /^(SCRIPT|STYLE|svg)$/i.test(n.tagName) || n.matches('.eqg,.ptl,' + ROW)) return;   /* rows have their own wave */
   if (glass(n)) { if (depth < 4) for (const c of n.children) each(c, fn, depth + 1); return }
   fn(n);
 }
@@ -21,6 +21,21 @@ const blurIn = (n, delay) => each(n, e => e.animate([{ filter: 'blur(12px)', opa
 function rise(n, frames, o) { if (!n.matches('.g') && $('.g', n)) { for (const c of n.children) rise(c, frames, o); return } n.animate(frames, { easing: EASE, fill: 'backwards', ...o }) }
 const up = (n, y, duration) => rise(n, [{ opacity: 0, translate: `0 ${y}px` }, { opacity: 1, translate: '0 0' }], { duration });
 const list = nodes => { if (!RM) nodes.forEach((n, i) => swapIn(n, Math.min(i, 14) * 45)) };
+
+/* the rows of a list roll in one after another, like a wave */
+const ROW = '.row:not(.th)', rowsIn = r => $$(ROW + ',.svc', r).filter(e => e.offsetParent);
+function wave(rows, delay = 0) {
+  if (RM) return;
+  rows.forEach((r, i) => {
+    r.getAnimations().forEach(a => a.cancel());
+    r.animate([
+      { opacity: 0, translate: '-22px 30px', rotate: '.7deg', easing: 'cubic-bezier(.22,.8,.36,1)' },
+      { opacity: 1, translate: '7px -7px', rotate: '-.25deg', offset: .5, easing: 'ease-in-out' },
+      { opacity: 1, translate: '-2px 2px', rotate: '.08deg', offset: .76, easing: 'ease-in-out' },
+      { opacity: 1, translate: '0 0', rotate: '0deg' }
+    ], { duration: 900, delay: delay + Math.min(i, 14) * 65, fill: 'backwards' });
+  });
+}
 
 /* ---------- figures count up from zero ---------- */
 const NUM = /^(\s*)([−\-+]?)(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:,(\d+))?(\s+[A-Za-z][A-Za-z ,.&()'·-]*|\s*(?:kr|SEK|%))?(\s*)$/;
@@ -77,7 +92,7 @@ function isBox(e) {
 }
 function show(e, delay) {
   e.animate([{ opacity: 0, translate: '0 26px', scale: '.965' }, { opacity: 1, translate: '0 0', scale: '1' }], { duration: 850, delay, easing: EASE, fill: 'backwards' });
-  e.style.visibility = ''; for (const c of e.children) blurIn(c, delay + 60);
+  e.style.visibility = ''; for (const c of e.children) blurIn(c, delay + 60); wave($$(ROW, e).filter(r => r.offsetParent), delay + 160);
   charts(e, delay + 120); wait(() => { count(e); glow(e) }, delay + 120);
 }
 function boxes(root) {
@@ -126,8 +141,8 @@ function page(root, prev, now) {
   const same = prev && prev.module === now.module && prev.view === now.view, orbit = !!$('.rdo', root), swap = same && orbit;
   if (orbit) stage(root, swap);
   if (!same) $$('.title,.ctl', root).forEach(e => up(e, 16, 900));
-  if (swap) { const p = $('.panel,.pan', root); up(p, 14, 700); charts(p, 0); count(p); $$('.card', p).forEach(glow); return }
-  if (same) { const b = $('.body,main', root); if (b) { list([...b.children].flatMap(c => glass(c) ? $$('.row,.svc', c).length ? $$('.row,.svc', c) : [c] : [c])); charts(b, 0); count(b); $$('.card', b).forEach(glow); return } }
+  if (swap) { const p = $('.panel,.pan', root); up(p, 14, 700); wave(rowsIn(p), 120); charts(p, 0); count(p); $$('.card', p).forEach(glow); return }
+  if (same) { const b = $('.body,main', root); if (b) { list([...b.children].filter(c => !glass(c) || !$('.row,.svc', c))); wave(rowsIn(b), 80); charts(b, 0); count(b); $$('.card', b).forEach(glow); return } }
   boxes(orbit ? $('.panel,.pan', root) : root);
 }
 /* drawers slide in from the right, dialogs rise, both leave the same way */
@@ -154,6 +169,6 @@ function nav(n, from) {
 function menu(d, key) { [...d.children].forEach((a, i) => a.style.setProperty('--i', i)); if (!first.has(key)) { first.add(key); d.classList.add('first') } }
 function menuOut(d) { if (RM) return d.remove(); d.classList.add('out'); setTimeout(() => d.remove(), 120) }
 /* figures and charts of an open page changed */
-function fresh(root) { if (RM) return; charts(root, 0); count(root) }
-return { page, fresh, list, open, close, nav, menu, menuOut };
+function fresh(root) { if (RM) return; charts(root, 0); count(root); wave(rowsIn(root)) }
+return { page, fresh, list, wave, open, close, nav, menu, menuOut };
 })();

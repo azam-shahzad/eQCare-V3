@@ -207,9 +207,9 @@ function seg(e, id, popup) {
 }
 
 /* ---------- search and status filter work on the rows that are on the page ---------- */
-view.addEventListener('input', e => { if (e.target.matches('.q')) { query = e.target.value.trim().toLowerCase(); filter() } });
+view.addEventListener('input', e => { if (e.target.matches('.q')) { query = e.target.value.trim().toLowerCase(); filter(true) } });
 const foot = new WeakMap();
-function filter() {
+function filter(typing) {
   const rows = $$('.row:not(.th),.svc', view), shown = []; let n = 0;
   const scope = $$('.card', view).filter(c => $('.row.th', c)).at(-1), list = scope && !$('.svc', view) ? $$('.row:not(.th)', scope) : rows, all = Object.values(tests).filter(Boolean);
   const st = { Scheduled: 'Scheduled|Waiting', Services: 'Service', Add: 'Add-on' }[status] || status;
@@ -217,7 +217,7 @@ function filter() {
     const s = txt(r), ok = (!r.dataset.next || !!tests.next || status === 'Scheduled') && (!query || s.toLowerCase().includes(query)) && (!st || !/Wash|Maintenance/.test(st) && new RegExp(st, 'i').test(s) || /Wash|Maintenance/.test(st) && /mainten|oil|service/i.test(s) === (st === 'Maintenance')) && all.every(f => f === true || f(r));
     r.hidden = !ok; n += ok; if (ok) shown.push(r);
   }
-  MOTION.list(shown); $$('.nores,.mpt.auto', scope || view).forEach(e => e.remove());
+  typing ? MOTION.list(shown) : MOTION.wave(shown); $$('.nores,.mpt.auto', scope || view).forEach(e => e.remove());
   const f = scope && $('.pgd', scope), on = query || status || all.length;
   if (f) { if (!foot.has(f)) foot.set(f, f.innerHTML); f.innerHTML = on ? `<span>Showing ${n ? '1–' + n : 0} of ${n}</span><div><em class="x">‹</em>Page 1 of 1<em class="x">›</em></div>` : foot.get(f) }
   if (!n && list.length) {
