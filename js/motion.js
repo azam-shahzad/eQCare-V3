@@ -17,6 +17,9 @@ function each(n, fn, depth = 0) {
 }
 const swapIn = (n, delay) => each(n, e => e.animate([{ opacity: 0, scale: '1.08', filter: 'blur(6px)' }, { opacity: 1, scale: '1', filter: 'blur(0)' }], { duration: 624, delay, easing: EASE, fill: 'backwards' }));
 const blurIn = (n, delay) => each(n, e => e.animate([{ filter: 'blur(12px)', opacity: .2 }, { filter: 'blur(0)', opacity: 1 }], { duration: 900, delay, easing: EASE, fill: 'backwards' }), 1);
+/* fades each box by itself: a fade on a parent switches off the glass blur of the boxes in it, and leaves it off */
+function rise(n, frames, o) { if (!n.matches('.g') && $('.g', n)) { for (const c of n.children) rise(c, frames, o); return } n.animate(frames, { easing: EASE, fill: 'backwards', ...o }) }
+const up = (n, y, duration) => rise(n, [{ opacity: 0, translate: `0 ${y}px` }, { opacity: 1, translate: '0 0' }], { duration });
 const list = nodes => { if (!RM) nodes.forEach((n, i) => swapIn(n, Math.min(i, 14) * 45)) };
 
 /* ---------- figures count up from zero ---------- */
@@ -122,8 +125,8 @@ function page(root, prev, now) {
   later.splice(0).forEach(clearTimeout); io?.disconnect(); if (RM) return;
   const same = prev && prev.module === now.module && prev.view === now.view, orbit = !!$('.rdo', root), swap = same && orbit;
   if (orbit) stage(root, swap);
-  if (!same) $$('.title,.ctl', root).forEach(e => e.classList.add('m-in'));
-  if (swap) { const p = $('.panel,.pan', root); p.classList.add('m-panel'); charts(p, 0); count(p); $$('.card', p).forEach(glow); return }
+  if (!same) $$('.title,.ctl', root).forEach(e => up(e, 16, 900));
+  if (swap) { const p = $('.panel,.pan', root); up(p, 14, 700); charts(p, 0); count(p); $$('.card', p).forEach(glow); return }
   if (same) { const b = $('.body,main', root); if (b) { list([...b.children].flatMap(c => glass(c) ? $$('.row,.svc', c).length ? $$('.row,.svc', c) : [c] : [c])); charts(b, 0); count(b); $$('.card', b).forEach(glow); return } }
   boxes(orbit ? $('.panel,.pan', root) : root);
 }
