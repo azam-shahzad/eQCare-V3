@@ -108,3 +108,5 @@ html{scrollbar-width:thin;scrollbar-color:#3a454b transparent}
 .fin .mb{width:100%;margin-top:auto}.fin .mb svg{transition:transform .2s}.fin .mb:hover svg{transform:translateX(4px)}
 /* the period filter next to the smaller Orbit buttons */
 .pan .flt .seg.f{height:36px;font-size:13px;flex:none}.pan .flt .seg.f span{height:28px;padding:0 12px}.flt .seg.f{flex:none}.flt .sr{min-width:120px;flex-shrink:1}
+/* header rule: the view switch on the first line, the period filter or the page buttons under it */
+.ctl>.act2{display:flex;align-items:center;gap:10px}
