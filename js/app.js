@@ -324,7 +324,7 @@ function finder() {
 }
 
 /* the wheel works over the header and title too */
-addEventListener('wheel', e => { const b = $('main,.imp>.body', view); if (b && !pops.length && !e.ctrlKey && !e.target.closest('main,.body,.dd,.pfw,.menu,#ov,#find')) b.scrollTop += e.deltaY }, { passive: true });
+addEventListener('wheel', e => { const b = $('main,.imp>.body', view); if (b && !pops.length && !e.ctrlKey && !e.target.closest('main,.body,.pkm,.pfw,.menu,#ov,#find')) b.scrollTop += e.deltaY }, { passive: true });
 
 /* ---------- keyboard, toast, start ---------- */
 addEventListener('keydown', e => {

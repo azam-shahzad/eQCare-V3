@@ -17,7 +17,7 @@ function open(b, el, right) {
 }
 function place(right) {
   const z = zoom(), k = ratio(), r = btn.getBoundingClientRect(), W = innerWidth / z, H = innerHeight / z, a = { l: r.left / k, r: r.right / k, t: r.top / k, b: r.bottom / k };
-  const list = box.matches('.dd'), h = list ? box.scrollHeight + 2 : box.offsetHeight, w = box.offsetWidth, below = H - a.b - 18, above = a.t - 18, up = h > below && above > below;
+  const list = box.matches('.pkm'), h = list ? box.scrollHeight + 2 : box.offsetHeight, w = box.offsetWidth, below = H - a.b - 18, above = a.t - 18, up = h > below && above > below;
   const max = up ? above : below; if (list) { box.style.maxHeight = Math.min(480, max) + 'px'; box.classList.toggle('up', up) }
   const hh = list ? Math.min(h, 480, max) : h;
   box.style.left = Math.max(12, Math.min(W - w - 12, right || a.l + w > W - 12 ? a.r - w : a.l)) + 'px';
@@ -26,7 +26,7 @@ function place(right) {
 const div = (c, h) => { const e = document.createElement('div'); e.className = c; e.innerHTML = h || ''; return e };
 const esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
 function list(b, options, cur, choose, head) {
-  const d = div('dd'), flat = [], item = o => { o = o.t ? o : { t: o }; flat.push(o); return `<div role="option" tabindex="-1" data-i="${flat.length - 1}" aria-selected="${o.t === cur}">${esc(o.t)}${o.s ? `<small>${esc(o.s)}</small>` : ''}</div>` };
+  const d = div('pkm'), flat = [], item = o => { o = o.t ? o : { t: o }; flat.push(o); return `<div role="option" tabindex="-1" data-i="${flat.length - 1}" aria-selected="${o.t === cur}">${esc(o.t)}${o.s ? `<small>${esc(o.s)}</small>` : ''}</div>` };
   const plain = options.filter(o => !o.o), groups = options.filter(o => o.o), group = g => `<h4><i style="background:${g.c}"></i>${esc(g.h)}</h4>` + g.o.map(item).join('');
   let h = (head ? `<div class="top">${esc(head[0])}<small>${esc(head[1])}</small></div>` : '') + plain.map(item).join('');
   if (groups.length) { const n = groups.reduce((s, g) => s + g.o.length, 0), cols = groups.length > 3 ? [[groups[0], groups[1]], [groups[2]], [groups[3]]] : groups.map(g => [g]); h += '<div class="cols">' + cols.map(c => '<div>' + c.map(group).join('') + '</div>').join('') + '</div>'; d.style.width = (n > 14 ? 640 : 600) + 'px' }
@@ -72,7 +72,7 @@ document.addEventListener('click', e => {
 }, true);
 document.addEventListener('keydown', e => {
   if (!box) return; if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); return }
-  if (e.key === 'Tab') { if (box.matches('.dd')) { e.preventDefault(); close(true) } else { const f = [...box.querySelectorAll('button:not(:disabled)')].filter(x => x.offsetParent), i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f.at(e.shiftKey ? -1 : 0).focus() } } e.stopPropagation(); return }
+  if (e.key === 'Tab') { if (box.matches('.pkm')) { e.preventDefault(); close(true) } else { const f = [...box.querySelectorAll('button:not(:disabled)')].filter(x => x.offsetParent), i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f.at(e.shiftKey ? -1 : 0).focus() } } e.stopPropagation(); return }
   onKey?.(e); e.stopPropagation();
 }, true);
 document.addEventListener('scroll', e => { if (box && e.target !== box && !box.contains(e.target) && Math.abs(btn.getBoundingClientRect().top - was) > 4) close() }, true);
